@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KindredTools — JPG to PDF Converter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Soft ambient gradient mesh */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.14), transparent 40%),
+        radial-gradient(circle at 75% 85%, rgba(244, 63, 94, 0.10), transparent 45%),
+        #f8fafc;
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.08);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+    }
+
+    .drop-active {
+      border-color: #4f46e5 !important;
+      background-color: rgba(99, 102, 241, 0.07) !important;
+      transform: scale(1.005);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="ambient-bg"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 pt-4 px-4">
+    <div class="max-w-6xl mx-auto glass-pill rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-indigo-500/25">
+          K
+        </div>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 whitespace-nowrap">
+          Kindred<span class="text-indigo-600">Tools</span>
+        </span>
+      </a>
+
+      <!-- Navigation Links (single-line fit) -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <a href="#converter" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 whitespace-nowrap shrink-0 transition hover:bg-indigo-700">
+          JPG to PDF
+        </a>
+        <a href="#upcoming" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">
+          More Tools
+        </a>
+        <a href="#privacy" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">
+          Privacy
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+    <!-- Hero Section -->
+    <section class="text-center max-w-2xl mx-auto mb-9">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50/90 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-4">
+        <span>✨ Friendly Browser Utilities</span>
+        <span>•</span>
+        <span>100% Client-Side</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight mb-3">
+        JPG to PDF <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">Converter</span>
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Turn your photos into clean, shareable PDFs in seconds. Reorder pages, rotate images, and download directly—your files never leave your device.
+      </p>
+    </section>
+
+    <!-- Converter Workspace -->
+    <section id="converter" class="glass-card rounded-3xl p-5 sm:p-8 mb-14">
+      <!-- Dropzone -->
+      <div id="dropzone" class="border-2 border-dashed border-slate-300/90 hover:border-indigo-400 rounded-2xl p-7 sm:p-10 text-center transition-all cursor-pointer bg-white/50">
+        <input id="fileInput" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" multiple class="hidden" />
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl shadow-inner">
+          📄
+        </div>
+        <p class="text-base sm:text-lg font-bold text-slate-800 mb-1">
+          Drop your JPG, PNG, or WEBP images here
+        </p>
+        <p class="text-xs sm:text-sm text-slate-500 mb-5">
+          Or pick multiple images from your device to combine into one PDF
+        </p>
+        <button id="selectBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition shadow-md cursor-pointer">
+          <span>+ Select Images</span>
+        </button>
+      </div>
+
+      <!-- Selected Images Grid -->
+      <div id="imagesContainer" class="hidden mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800">Pages Queue</h2>
+            <span id="pageCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">0 pages</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="addMoreBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              + Add More
+            </button>
+            <button id="clearAllBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-100 text-rose-600 hover:bg-rose-100 transition cursor-pointer">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+        <!-- PDF Settings Bar -->
+        <div class="bg-white/75 border border-slate-200/80 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div>
+            <label for="pdfName" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">File Name</label>
+            <input id="pdfName" type="text" value="kindredtools-document" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label for="pageSize" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Page Size</label>
+            <select id="pageSize" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="a4" selected>A4</option>
+              <option value="letter">US Letter</option>
+              <option value="fit">Fit to Image</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="orientation" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Orientation</label>
+            <select id="orientation" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="portrait" selected>Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="marginSize" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Page Margin</label>
+            <select id="marginSize" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="10" selected>Small (10mm)</option>
+              <option value="0">None (0mm)</option>
+              <option value="20">Large (20mm)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Convert Action -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p id="statusText" class="text-xs sm:text-sm text-slate-500 font-medium">
+            Ready to generate your PDF locally.
+          </p>
+          <button id="convertBtn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/30 transition cursor-pointer">
+            Download PDF Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Note -->
+    <section id="privacy" class="glass-card rounded-3xl p-6 sm:p-8 mb-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Privacy First</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Processed right inside your browser</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          KindredTools runs client-side in your browser tab—your photos are never uploaded to external servers.
+        </p>
+      </div>
+      <div class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shrink-0">
+        🔒 Zero Server Upload
+      </div>
+    </section>
+
+    <!-- Bento Showcase: Future Tools -->
+    <section id="upcoming" class="mb-8">
+      <div class="mb-6">
+        <h2 class="text-2xl font-extrabold text-slate-900">More Friendly Tools Coming to KindredTools</h2>
+        <p class="text-sm text-slate-600 mt-1">Simple, time-saving utilities designed to grow step by step.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-6 md:col-span-2 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold mb-3">Coming Soon</span>
+            <h3 class="text-lg font-bold text-slate-900">Smart Image Compressor</h3>
+            <p class="text-sm text-slate-600 mt-1">Shrink photo file sizes for forms, emails, and uploads while keeping visual clarity.</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold mb-3">Planned</span>
+            <h3 class="text-lg font-bold text-slate-900">Quick Calculators</h3>
+            <p class="text-sm text-slate-600 mt-1">Everyday age, percentage, and split calculators with zero clutter.</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-pink-100 text-pink-700 text-xs font-bold mb-3">Planned</span>
+            <h3 class="text-lg font-bold text-slate-900">Travel & Daily Checklists</h3>
+            <p class="text-sm text-slate-600 mt-1">Clean checklists that save time before trips, study sessions, or errands.</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 md:col-span-2 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mb-3">Planned</span>
+            <h3 class="text-lg font-bold text-slate-900">Text & Case Formatter</h3>
+            <p class="text-sm text-slate-600 mt-1">Clean extra spaces, count words, and switch text cases in one click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/70 bg-white/50 backdrop-blur-md py-6 px-4 text-center text-xs sm:text-sm text-slate-500">
+    Built with care for <strong class="text-slate-700">KindredTools</strong> • Simple everyday utilities.
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const addMoreBtn = document.getElementById('addMoreBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const dropzone = document.getElementById('dropzone');
+    const imagesContainer = document.getElementById('imagesContainer');
+    const cardsGrid = document.getElementById('cardsGrid');
+    const pageCountBadge = document.getElementById('pageCountBadge');
+    const convertBtn = document.getElementById('convertBtn');
+    const statusText = document.getElementById('statusText');
+
+    // Stores selected image objects: { id, file, dataUrl, rotation, width, height }
+    let items = [];
+
+    selectBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    addMoreBtn.addEventListener('click', () => fileInput.click());
+
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('drop-active');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('drop-active');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('drop-active');
+      if (e.dataTransfer.files?.length) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files?.length) {
+        handleFiles(e.target.files);
+      }
+      fileInput.value = '';
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      items = [];
+      render();
+    });
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 KB';
+      const kb = bytes / 1024;
+      return kb < 1024 ? `${kb.toFixed(1)} KB` : `${(kb / 1024).toFixed(2)} MB`;
+    }
+
+    async function handleFiles(fileList) {
+      const validFiles = Array.from(fileList).filter((f) =>
+        ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(f.type)
+      );
+
+      for (const file of validFiles) {
+        const dataUrl = await readFileAsDataURL(file);
+        const dims = await getImageDimensions(dataUrl);
+        items.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          file,
+          dataUrl,
+          rotation: 0,
+          width: dims.width,
+          height: dims.height
+        });
+      }
+
+      render();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getImageDimensions(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve({ width: img.naturalWidth || 800, height: img.naturalHeight || 600 });
+        img.onerror = () => resolve({ width: 800, height: 600 });
+        img.src = src;
+      });
+    }
+
+    function moveItem(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= items.length) return;
+      const temp = items[index];
+      items[index] = items[target];
+      items[target] = temp;
+      render();
+    }
+
+    function rotateItem(index) {
+      items[index].rotation = (items[index].rotation + 90) % 360;
+      render();
+    }
+
+    function removeItem(index) {
+      items.splice(index, 1);
+      render();
+    }
+
+    function render() {
+      if (items.length === 0) {
+        imagesContainer.classList.add('hidden');
+        cardsGrid.innerHTML = '';
+        return;
+      }
+
+      imagesContainer.classList.remove('hidden');
+      pageCountBadge.textContent = `${items.length} ${items.length === 1 ? 'page' : 'pages'}`;
+      statusText.textContent = `Ready to convert ${items.length} image(s) into a single PDF.`;
+
+      cardsGrid.innerHTML = items
+        .map(
+          (item, idx) => `
+          <div class="bg-white/85 border border-slate-200/80 rounded-2xl p-3.5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Page ${idx + 1}</span>
+                <span class="text-xs font-medium text-slate-500">${formatBytes(item.file.size)}</span>
+              </div>
+              <div class="h-40 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center mb-3">
+                <img
+                  src="${item.dataUrl}"
+                  alt="${item.file.name}"
+                  class="max-h-full max-w-full object-contain transition-transform duration-200"
+                  style="transform: rotate(${item.rotation}deg);"
+                />
+              </div>
+              <p class="text-xs font-semibold text-slate-700 truncate mb-3" title="${item.file.name}">
+                ${item.file.name}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 disabled:opacity-35 cursor-pointer" title="Move Left">←</button>
+                <button type="button" onclick="moveItem(${idx}, 1)" ${idx === items.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 disabled:opacity-35 cursor-pointer" title="Move Right">→</button>
+                <button type="button" onclick="rotateItem(${idx})" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer" title="Rotate 90°">↻ ${item.rotation}°</button>
+              </div>
+              <button type="button" onclick="removeItem(${idx})" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer" title="Remove">✕</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function getRotatedDataUrl(item) {
+      return new Promise((resolve) => {
+        if (item.rotation === 0) {
+          resolve({
+            dataUrl: item.dataUrl,
+            width: item.width,
+            height: item.height,
+            format: item.file.type.includes('png') ? 'PNG' : item.file.type.includes('webp') ? 'WEBP' : 'JPEG'
+          });
+          return;
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          const rad = (item.rotation * Math.PI) / 180;
+          const swap = item.rotation === 90 || item.rotation === 270;
+          const canvasW = swap ? img.naturalHeight : img.naturalWidth;
+          const canvasH = swap ? img.naturalWidth : img.naturalHeight;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = canvasW;
+          canvas.height = canvasH;
+          const ctx = canvas.getContext('2d');
+
+          ctx.translate(canvasW / 2, canvasH / 2);
+          ctx.rotate(rad);
+          ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+
+          resolve({
+            dataUrl: canvas.toDataURL('image/jpeg', 0.92),
+            width: canvasW,
+            height: canvasH,
+            format: 'JPEG'
+          });
+        };
+        img.src = item.dataUrl;
+      });
+    }
+
+    convertBtn.addEventListener('click', async () => {
+      if (items.length === 0) return;
+
+      const { jsPDF } = window.jspdf;
+      const rawName = (document.getElementById('pdfName').value || 'kindredtools-document')
+        .trim()
+        .replace(/[^a-zA-Z0-9-_]/g, '-');
+      const pageSize = document.getElementById('pageSize').value;
+      const orientation = document.getElementById('orientation').value;
+      const margin = parseFloat(document.getElementById('marginSize').value || '0');
+
+      convertBtn.disabled = true;
+      convertBtn.textContent = 'Generating PDF...';
+      statusText.textContent = 'Building pages locally in your browser...';
+
+      try {
+        let doc = null;
+
+        for (let i = 0; i < items.length; i++) {
+          const processed = await getRotatedDataUrl(items[i]);
+
+          if (pageSize === 'fit') {
+            const pxToMm = 0.264583;
+            const imgWmm = Math.max(20, processed.width * pxToMm);
+            const imgHmm = Math.max(20, processed.height * pxToMm);
+            const pdfW = imgWmm + margin * 2;
+            const pdfH = imgHmm + margin * 2;
+            const pageOrient = pdfW > pdfH ? 'landscape' : 'portrait';
+
+            if (i === 0) {
+              doc = new jsPDF({ orientation: pageOrient, unit: 'mm', format: [pdfW, pdfH] });
+            } else {
+              doc.addPage([pdfW, pdfH], pageOrient);
+            }
+            doc.addImage(processed.dataUrl, processed.format, margin, margin, imgWmm, imgHmm);
+          } else {
+            if (i === 0) {
+              doc = new jsPDF({ orientation, unit: 'mm', format: pageSize });
+            } else {
+              doc.addPage(pageSize, orientation);
+            }
+
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+            const availW = Math.max(10, pageW - margin * 2);
+            const availH = Math.max(10, pageH - margin * 2);
+
+            const ratio = Math.min(availW / processed.width, availH / processed.height);
+            const drawW = processed.width * ratio;
+            const drawH = processed.height * ratio;
+            const offsetX = margin + (availW - drawW) / 2;
+            const offsetY = margin + (availH - drawH) / 2;
+
+            doc.addImage(processed.dataUrl, processed.format, offsetX, offsetY, drawW, drawH);
+          }
+        }
+
+        doc.save(`${rawName || 'kindredtools-document'}.pdf`);
+        statusText.textContent = `✅ Downloaded "${rawName || 'kindredtools-document'}.pdf" (${items.length} page${items.length > 1 ? 's' : ''}).`;
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = '⚠️ Could not create PDF. Please try another image.';
+      } finally {
+        convertBtn.disabled = false;
+        convertBtn.textContent = 'Download PDF Now';
+      }
+    });
+  </script>
+</body>
+</html>
