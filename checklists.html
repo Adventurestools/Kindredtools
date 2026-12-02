@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel & Daily Checklists — Browser Task Organizer | KindredTools</title>
+  <meta name="description" content="Organize travel packing, daily routines, and study checklists locally in your browser with KindredTools." />
+  <meta name="keywords" content="KindredTools, Travel Checklist, Daily Checklist, Packing List, Browser Todo" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kindredtool.github.io/Kindredtools/checklists.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KindredTools" />
+  <meta property="og:title" content="Travel & Daily Checklists — Browser Task Organizer | KindredTools" />
+  <meta property="og:description" content="Organize travel packing, daily routines, and study checklists locally in your browser with KindredTools." />
+  <meta property="og:url" content="https://kindredtool.github.io/Kindredtools/checklists.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Travel & Daily Checklists — Browser Task Organizer | KindredTools" />
+  <meta name="twitter:description" content="Organize travel packing, daily routines, and study checklists locally in your browser with KindredTools." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kindredtool.github.io/Kindredtools/#website",
+        "name": "KindredTools",
+        "url": "https://kindredtool.github.io/Kindredtools/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://kindredtool.github.io/Kindredtools/checklists.html#app",
+        "name": "Travel & Daily Checklists — KindredTools",
+        "url": "https://kindredtool.github.io/Kindredtools/checklists.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "isPartOf": { "@id": "https://kindredtool.github.io/Kindredtools/#website" }
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.14), transparent 40%),
+        radial-gradient(circle at 75% 85%, rgba(244, 63, 94, 0.10), transparent 45%),
+        #f8fafc;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="ambient-bg"></div>
+
+  <header class="sticky top-0 z-30 pt-4 px-4">
+    <div class="max-w-6xl mx-auto glass-pill rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-indigo-500/25">
+          K
+        </div>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 whitespace-nowrap">
+          Kindred<span class="text-indigo-600">Tools</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">JPG to PDF</a>
+        <a href="./compress.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Compressor</a>
+        <a href="./calculators.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Calculators</a>
+        <a href="./checklists.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 whitespace-nowrap shrink-0 transition">Checklists</a>
+        <a href="./text-formatter.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Text Tools</a>
+        <a href="./qr-generator.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">QR Code</a>
+        <a href="./password-generator.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Password</a>
+        <a href="./data-converter.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Data Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+    <section class="text-center max-w-2xl mx-auto mb-9">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50/90 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-4">
+        <span>✅ Stay Organized Locally</span>
+        <span>•</span>
+        <span>100% Client-Side</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight mb-3">
+        Travel & Daily <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">Checklists</span>
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Use quick templates or build your own checklists with live progress tracking saved right in your browser.
+      </p>
+    </section>
+
+    
+    <section class="glass-card rounded-3xl p-5 sm:p-8">
+      <!-- Preset Templates -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-5 border-b border-slate-200/80">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Quick Starter Templates</h2>
+          <p class="text-xs text-slate-500">Load a ready-made list or create your own items—auto-saved in your browser.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadTemplate('travel')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer">+ Travel Packing</button>
+          <button onclick="loadTemplate('daily')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 cursor-pointer">+ Daily Routine</button>
+          <button onclick="loadTemplate('exam')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 cursor-pointer">+ Exam / Study Kit</button>
+        </div>
+      </div>
+
+      <!-- Add Item Form -->
+      <form id="addTaskForm" class="flex flex-col sm:flex-row gap-2.5 mb-6">
+        <input id="taskInput" type="text" placeholder="Add a new checklist item (e.g. Charger, ID Card, Water Bottle)..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30" required />
+        <select id="taskCategory" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium">
+          <option value="Daily">Daily</option>
+          <option value="Travel">Travel</option>
+          <option value="Study">Study</option>
+          <option value="Errands">Errands</option>
+        </select>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Add Item</button>
+      </form>
+
+      <!-- Progress Bar -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
+          <span id="progressLabel">0 of 0 completed</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- List Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex gap-1.5">
+          <button onclick="setFilter('all')" id="flt-all" class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">All</button>
+          <button onclick="setFilter('pending')" id="flt-pending" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 cursor-pointer">Pending</button>
+          <button onclick="setFilter('done')" id="flt-done" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 cursor-pointer">Completed</button>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="clearCompleted()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Clear Completed</button>
+          <button onclick="resetAllTasks()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer">Clear All</button>
+        </div>
+      </div>
+
+      <ul id="checklistContainer" class="space-y-2.5"></ul>
+      <p id="emptyState" class="hidden text-center text-sm text-slate-400 py-8">No items in this view. Add one above or pick a starter template!</p>
+    </section>
+
+
+    <section class="glass-card rounded-3xl p-6 sm:p-8 mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Privacy First</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Processed right inside your browser</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          KindredTools runs 100% locally in your browser—your inputs and files are never sent to external servers.
+        </p>
+      </div>
+      <div class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shrink-0">
+        🔒 Zero Server Upload
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200/70 bg-white/50 backdrop-blur-md py-6 px-4 text-center text-xs sm:text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-x-4 gap-y-2 mb-2">
+      <a href="./index.html" class="text-indigo-600 hover:underline font-medium">JPG to PDF</a>
+      <a href="./compress.html" class="text-indigo-600 hover:underline font-medium">Image Compressor</a>
+      <a href="./calculators.html" class="text-indigo-600 hover:underline font-medium">Quick Calculators</a>
+      <a href="./checklists.html" class="text-indigo-600 hover:underline font-medium">Checklists</a>
+      <a href="./text-formatter.html" class="text-indigo-600 hover:underline font-medium">Text Formatter</a>
+      <a href="./qr-generator.html" class="text-indigo-600 hover:underline font-medium">QR Generator</a>
+      <a href="./password-generator.html" class="text-indigo-600 hover:underline font-medium">Password Generator</a>
+      <a href="./data-converter.html" class="text-indigo-600 hover:underline font-medium">JSON / CSV / Base64</a>
+    </div>
+    Built with care for <strong class="text-slate-700">KindredTools</strong> • Simple everyday browser utilities.
+  </footer>
+
+  
+  <script>
+    const STORAGE_KEY = 'kindredtools_checklist_v1';
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let currentFilter = 'all';
+
+    const templates = {
+      travel: [
+        { text: 'Government ID / Tickets / Boarding Pass', category: 'Travel' },
+        { text: 'Phone Charger & Power Bank', category: 'Travel' },
+        { text: 'Medicines & First-Aid Essentials', category: 'Travel' },
+        { text: 'Extra Clothes & Toiletries', category: 'Travel' },
+        { text: 'Water Bottle & Light Snacks', category: 'Travel' }
+      ],
+      daily: [
+        { text: 'Review top 3 priorities for today', category: 'Daily' },
+        { text: 'Drink 2L water & take a short walk', category: 'Daily' },
+        { text: 'Reply to important messages & emails', category: 'Daily' },
+        { text: 'Plan tomorrow before winding down', category: 'Daily' }
+      ],
+      exam: [
+        { text: 'Admit Card / Hall Ticket & College ID', category: 'Study' },
+        { text: '2 Blue/Black Pens, Pencil, Eraser & Scale', category: 'Study' },
+        { text: 'Transparent Water Bottle & Analog Watch', category: 'Study' },
+        { text: 'Quick Revision Summary Notes', category: 'Study' }
+      ]
+    };
+
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function loadTemplate(key) {
+      const list = templates[key] || [];
+      list.forEach((item) => {
+        tasks.push({
+          id: Date.now() + Math.random(),
+          text: item.text,
+          category: item.category,
+          done: false
+        });
+      });
+      saveTasks();
+    }
+
+    document.getElementById('addTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('taskInput');
+      const cat = document.getElementById('taskCategory').value;
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.unshift({ id: Date.now() + Math.random(), text, category: cat, done: false });
+      input.value = '';
+      saveTasks();
+    });
+
+    function toggleTask(id) {
+      tasks = tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+      saveTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter((t) => t.id !== id);
+      saveTasks();
+    }
+
+    function clearCompleted() {
+      tasks = tasks.filter((t) => !t.done);
+      saveTasks();
+    }
+
+    function resetAllTasks() {
+      tasks = [];
+      saveTasks();
+    }
+
+    function setFilter(flt) {
+      currentFilter = flt;
+      ['all', 'pending', 'done'].forEach((k) => {
+        const btn = document.getElementById('flt-' + k);
+        btn.className = k === flt
+          ? 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer'
+          : 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 cursor-pointer';
+      });
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const total = tasks.length;
+      const doneCount = tasks.filter((t) => t.done).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById('progressLabel').textContent = `${doneCount} of ${total} completed`;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const filtered = tasks.filter((t) => {
+        if (currentFilter === 'pending') return !t.done;
+        if (currentFilter === 'done') return t.done;
+        return true;
+      });
+
+      const container = document.getElementById('checklistContainer');
+      const empty = document.getElementById('emptyState');
+
+      if (!filtered.length) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      container.innerHTML = filtered.map((t) => `
+        <li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/85 border border-slate-200/80 shadow-sm">
+          <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            <span class="text-sm font-medium ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">${t.text}</span>
+          </label>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${t.category}</span>
+            <button onclick="deleteTask(${t.id})" class="px-2 py-1 rounded-lg text-xs font-bold text-rose-500 hover:bg-rose-50 cursor-pointer" title="Delete">✕</button>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    if (tasks.length === 0) {
+      loadTemplate('daily');
+    } else {
+      renderTasks();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Calculators — Age, Percentage, GST & Bill Split | KindredTools</title>
+  <meta name="description" content="Free client-side Age, Percentage, GST & Discount, and Bill Split calculators on KindredTools." />
+  <meta name="keywords" content="KindredTools, Age Calculator, Percentage Calculator, GST Calculator, Bill Split Calculator" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kindredtool.github.io/Kindredtools/calculators.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KindredTools" />
+  <meta property="og:title" content="Quick Calculators — Age, Percentage, GST & Bill Split | KindredTools" />
+  <meta property="og:description" content="Free client-side Age, Percentage, GST & Discount, and Bill Split calculators on KindredTools." />
+  <meta property="og:url" content="https://kindredtool.github.io/Kindredtools/calculators.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Quick Calculators — Age, Percentage, GST & Bill Split | KindredTools" />
+  <meta name="twitter:description" content="Free client-side Age, Percentage, GST & Discount, and Bill Split calculators on KindredTools." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kindredtool.github.io/Kindredtools/#website",
+        "name": "KindredTools",
+        "url": "https://kindredtool.github.io/Kindredtools/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://kindredtool.github.io/Kindredtools/calculators.html#app",
+        "name": "Quick Calculators — KindredTools",
+        "url": "https://kindredtool.github.io/Kindredtools/calculators.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "isPartOf": { "@id": "https://kindredtool.github.io/Kindredtools/#website" }
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.14), transparent 40%),
+        radial-gradient(circle at 75% 85%, rgba(244, 63, 94, 0.10), transparent 45%),
+        #f8fafc;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="ambient-bg"></div>
+
+  <header class="sticky top-0 z-30 pt-4 px-4">
+    <div class="max-w-6xl mx-auto glass-pill rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-indigo-500/25">
+          K
+        </div>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 whitespace-nowrap">
+          Kindred<span class="text-indigo-600">Tools</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <a href="./index.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">JPG to PDF</a>
+        <a href="./compress.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Compressor</a>
+        <a href="./calculators.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 whitespace-nowrap shrink-0 transition">Calculators</a>
+        <a href="./checklists.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Checklists</a>
+        <a href="./text-formatter.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Text Tools</a>
+        <a href="./qr-generator.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">QR Code</a>
+        <a href="./password-generator.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Password</a>
+        <a href="./data-converter.html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0 transition">Data Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+    <section class="text-center max-w-2xl mx-auto mb-9">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50/90 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-4">
+        <span>🧮 Everyday Math Made Simple</span>
+        <span>•</span>
+        <span>100% Client-Side</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight mb-3">
+        Quick <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">Calculators</span>
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Calculate exact age, percentages, GST & discounts, and group bill splits instantly in your browser.
+      </p>
+    </section>
+
+    
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Age Calculator -->
+      <div class="glass-card rounded-3xl p-6">
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold">Age</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-2 mb-1">Age Calculator</h2>
+        <p class="text-xs text-slate-500 mb-4">Find exact age in years, months, days, and next birthday countdown.</p>
+        <div class="space-y-3">
+          <div>
+            <label for="dobInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">Date of Birth</label>
+            <input id="dobInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium" />
+          </div>
+          <button onclick="calcAge()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Calculate Age</button>
+          <div id="ageResult" class="hidden rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-sm text-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- Percentage Calculator -->
+      <div class="glass-card rounded-3xl p-6">
+        <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold">Percentage</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-2 mb-1">Percentage &amp; Marks Calculator</h2>
+        <p class="text-xs text-slate-500 mb-4">Calculate X% of Y or find percentage from obtained vs. total marks.</p>
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/80">
+            <p class="text-xs font-bold text-slate-600 mb-2">What is X% of Y?</p>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+              <input id="pctX" type="number" placeholder="Percent (e.g. 18)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+              <input id="pctY" type="number" placeholder="Value (e.g. 2500)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <button onclick="calcPctOf()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold cursor-pointer">Calculate</button>
+            <p id="pctOfOut" class="text-xs font-bold text-indigo-700 mt-2"></p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/80">
+            <p class="text-xs font-bold text-slate-600 mb-2">Obtained / Total Percentage</p>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+              <input id="marksObt" type="number" placeholder="Obtained (e.g. 435)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+              <input id="marksTot" type="number" placeholder="Total (e.g. 500)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <button onclick="calcMarksPct()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold cursor-pointer">Get Percentage</button>
+            <p id="marksPctOut" class="text-xs font-bold text-emerald-700 mt-2"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GST / Discount Calculator -->
+      <div class="glass-card rounded-3xl p-6">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold">Tax &amp; Savings</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-2 mb-1">GST &amp; Discount Calculator</h2>
+        <p class="text-xs text-slate-500 mb-4">Compute final price after discount and GST (exclusive or inclusive).</p>
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Base Amount</label>
+              <input id="gstAmt" type="number" placeholder="1000" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Discount (%)</label>
+              <input id="discRate" type="number" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">GST Rate (%)</label>
+              <select id="gstRate" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                <option value="0">0% (No GST)</option>
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18" selected>18%</option>
+                <option value="28">28%</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">GST Mode</label>
+              <select id="gstMode" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                <option value="excl" selected>Add GST (+)</option>
+                <option value="incl">Inclusive GST</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="calcGstDisc()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Calculate Final Price</button>
+          <div id="gstResult" class="hidden rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-sm text-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- Bill Split Calculator -->
+      <div class="glass-card rounded-3xl p-6">
+        <span class="px-2.5 py-1 rounded-lg bg-pink-100 text-pink-700 text-xs font-bold">Group Split</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-2 mb-1">Bill Split &amp; Tip Calculator</h2>
+        <p class="text-xs text-slate-500 mb-4">Split restaurant, trip, or shared expenses evenly among friends.</p>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Total Bill Amount</label>
+            <input id="billTotal" type="number" placeholder="1500" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">People</label>
+              <input id="billPeople" type="number" min="1" value="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tip (%)</label>
+              <input id="billTip" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+            </div>
+          </div>
+          <button onclick="calcSplit()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Split Bill</button>
+          <div id="splitResult" class="hidden rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-sm text-slate-800"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="glass-card rounded-3xl p-6 sm:p-8 mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Privacy First</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Processed right inside your browser</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          KindredTools runs 100% locally in your browser—your inputs and files are never sent to external servers.
+        </p>
+      </div>
+      <div class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shrink-0">
+        🔒 Zero Server Upload
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200/70 bg-white/50 backdrop-blur-md py-6 px-4 text-center text-xs sm:text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-x-4 gap-y-2 mb-2">
+      <a href="./index.html" class="text-indigo-600 hover:underline font-medium">JPG to PDF</a>
+      <a href="./compress.html" class="text-indigo-600 hover:underline font-medium">Image Compressor</a>
+      <a href="./calculators.html" class="text-indigo-600 hover:underline font-medium">Quick Calculators</a>
+      <a href="./checklists.html" class="text-indigo-600 hover:underline font-medium">Checklists</a>
+      <a href="./text-formatter.html" class="text-indigo-600 hover:underline font-medium">Text Formatter</a>
+      <a href="./qr-generator.html" class="text-indigo-600 hover:underline font-medium">QR Generator</a>
+      <a href="./password-generator.html" class="text-indigo-600 hover:underline font-medium">Password Generator</a>
+      <a href="./data-converter.html" class="text-indigo-600 hover:underline font-medium">JSON / CSV / Base64</a>
+    </div>
+    Built with care for <strong class="text-slate-700">KindredTools</strong> • Simple everyday browser utilities.
+  </footer>
+
+  
+  <script>
+    function calcAge() {
+      const val = document.getElementById('dobInput').value;
+      const box = document.getElementById('ageResult');
+      if (!val) return;
+      const dob = new Date(val + 'T00:00:00');
+      const now = new Date();
+      if (dob > now) {
+        box.classList.remove('hidden');
+        box.innerHTML = '<span class="text-rose-600 font-semibold">Please choose a date in the past.</span>';
+        return;
+      }
+      let years = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth() - dob.getMonth();
+      let days = now.getDate() - dob.getDate();
+      if (days < 0) {
+        months--;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+      const totalDays = Math.floor((now - dob) / (1000 * 60 * 60 * 24));
+      let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBday < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+        nextBday.setFullYear(now.getFullYear() + 1);
+      }
+      const daysUntil = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <p class="font-extrabold text-base text-indigo-700">${years} Years, ${months} Months, ${days} Days</p>
+        <p class="text-xs text-slate-600 mt-1">Total days lived: <strong>${totalDays.toLocaleString()}</strong> • Next birthday in <strong>${daysUntil}</strong> day(s)</p>
+      `;
+    }
+
+    function calcPctOf() {
+      const x = parseFloat(document.getElementById('pctX').value);
+      const y = parseFloat(document.getElementById('pctY').value);
+      if (isNaN(x) || isNaN(y)) return;
+      const ans = (x / 100) * y;
+      document.getElementById('pctOfOut').textContent = `${x}% of ${y} = ${Number(ans.toFixed(4))}`;
+    }
+
+    function calcMarksPct() {
+      const obt = parseFloat(document.getElementById('marksObt').value);
+      const tot = parseFloat(document.getElementById('marksTot').value);
+      if (isNaN(obt) || isNaN(tot) || tot === 0) return;
+      const pct = (obt / tot) * 100;
+      document.getElementById('marksPctOut').textContent = `Result: ${pct.toFixed(2)}%`;
+    }
+
+    function calcGstDisc() {
+      const amt = parseFloat(document.getElementById('gstAmt').value);
+      const disc = parseFloat(document.getElementById('discRate').value || '0');
+      const gst = parseFloat(document.getElementById('gstRate').value || '0');
+      const mode = document.getElementById('gstMode').value;
+      const box = document.getElementById('gstResult');
+      if (isNaN(amt)) return;
+
+      const discAmt = amt * (disc / 100);
+      const afterDisc = amt - discAmt;
+      let netPrice = afterDisc;
+      let gstAmt = 0;
+      let finalTotal = afterDisc;
+
+      if (mode === 'excl') {
+        gstAmt = afterDisc * (gst / 100);
+        finalTotal = afterDisc + gstAmt;
+      } else {
+        netPrice = afterDisc / (1 + gst / 100);
+        gstAmt = afterDisc - netPrice;
+        finalTotal = afterDisc;
+      }
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between"><span>Discount Saved:</span><strong>-${discAmt.toFixed(2)}</strong></div>
+          <div class="flex justify-between"><span>Net Taxable Value:</span><strong>${netPrice.toFixed(2)}</strong></div>
+          <div class="flex justify-between"><span>GST (${gst}%):</span><strong>${gstAmt.toFixed(2)}</strong></div>
+          <div class="flex justify-between text-sm text-indigo-700 font-extrabold pt-1 border-t border-slate-200"><span>Final Payable:</span><span>${finalTotal.toFixed(2)}</span></div>
+        </div>
+      `;
+    }
+
+    function calcSplit() {
+      const bill = parseFloat(document.getElementById('billTotal').value);
+      const people = Math.max(1, parseInt(document.getElementById('billPeople').value || '1', 10));
+      const tip = parseFloat(document.getElementById('billTip').value || '0');
+      const box = document.getElementById('splitResult');
+      if (isNaN(bill)) return;
+
+      const tipAmt = bill * (tip / 100);
+      const grand = bill + tipAmt;
+      const perPerson = grand / people;
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <p class="font-extrabold text-base text-indigo-700">${perPerson.toFixed(2)} <span class="text-xs font-semibold text-slate-600">per person</span></p>
+        <p class="text-xs text-slate-600 mt-1">Total with tip: <strong>${grand.toFixed(2)}</strong> (Tip: ${tipAmt.toFixed(2)})</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
