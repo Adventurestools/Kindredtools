@@ -3,622 +3,995 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adventures Tools — All Browser Tools & JPG to PDF</title>
-  <meta name="description" content="All Adventures Tools browser utilities in one clean workspace." />
-  <meta name="keywords" content="Adventures Tools, JPG to PDF, browser tools" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://adventurestools.github.io/AdventuresTools/index.html" />
   <meta name="google-site-verification" content="KDQFDxO1E0GrubXXOqXmxEcIh5R7LCYf8bi3O5MBgMA" />
+  <title>Adventures Tools — 100% Free Client-Side Browser Utilities</title>
+  <meta name="description" content="Adventures Tools offers fast, private, 100% browser-based PDF, image, and utility tools. Your files never leave your device." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
     :root {
-      --bg-main: #f4f6f9;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --border: #e5e7eb;
-      --text-main: #0d0d0d;
-      --text-muted: #525252;
-      --accent: #10a37f;
-      --accent-hover: #0e8c6d;
+      --bg-gradient: linear-gradient(145deg, #f3e8ff 0%, #fce7f3 48%, #e0e7ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(139, 92, 246, 0.16);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-primary: #6d28d9;
+      --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 52%, #ec4899 100%);
+      --input-bg: #f8fafc;
     }
+
+    html.dark {
+      --bg-gradient: linear-gradient(145deg, #0f0a1f 0%, #1a102b 50%, #0d152a 100%);
+      --card-bg: rgba(24, 24, 38, 0.92);
+      --card-border: rgba(167, 139, 250, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-primary: #a78bfa;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 52%, #ec4899 100%);
+      --input-bg: rgba(15, 23, 42, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-main);
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text-main);
-      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
     }
-    .tool-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .tool-tile {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 6px 18px -6px rgba(99, 102, 241, 0.12);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .tool-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.12);
-      border-color: #cbd5e1;
+
+    .tool-tile:hover {
+      transform: translateY(-2px);
+      border-color: #9333ea;
+      box-shadow: 0 12px 24px -8px rgba(147, 51, 234, 0.22);
     }
-    .sticker-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      font-size: 26px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 6px 14px -6px rgba(15,23,42,0.16);
+
+    .brand-pill {
+      background: var(--accent-gradient);
     }
+
+    .title-accent {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    html.dark .btn-primary {
+      background: var(--accent-gradient);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .drop-zone {
+      border: 2px dashed rgba(139, 92, 246, 0.35);
+      background: var(--input-bg);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .drop-zone.dragover {
+      border-color: #9333ea;
+      background: rgba(147, 51, 234, 0.08);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 999px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <!-- Left: Menu Button + ChatGPT-style Logo + Title -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button id="menuToggleBtn" type="button" onclick="toggleSiteMenu()" aria-label="Open menu" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+<body class="antialiased selection:bg-purple-500 selection:text-white">
+  <div class="max-w-3xl mx-auto px-3 sm:px-5 pt-3 pb-10">
+    <!-- Top Header Bar -->
+    <header class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 mb-3.5 sticky top-2.5 z-30">
+      <button onclick="selectTool('jpg-to-pdf')" class="flex items-center gap-2.5 text-left shrink-0 group focus:outline-none">
+        <!-- Preserved Hexagonal Prism Emblem -->
+        <div class="w-9 h-9 rounded-xl brand-pill flex items-center justify-center shadow-md shadow-purple-500/25 shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
           </svg>
-        </button>
+        </div>
+        <span class="font-extrabold text-base sm:text-lg tracking-tight" style="color: var(--text-main);">Adventures Tools</span>
+      </button>
 
-        <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
-          <div class="w-9 h-9 rounded-full bg-[#10a37f] flex items-center justify-center shadow-sm">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M12 3.5c2.2 0 4 1.8 4 4v2.1l1.8-1.1a4 4 0 0 1 5.5 1.5 4 4 0 0 1-1.5 5.5L18 16.5l1.8 1a4 4 0 0 1 1.5 5.5 4 4 0 0 1-5.5 1.5L14 23.4v-2.1l-1.8 1.1a4 4 0 0 1-5.5-1.5 4 4 0 0 1 1.5-5.5L10 14.3l-1.8-1a4 4 0 0 1-1.5-5.5 4 4 0 0 1 5.5-1.5L12 7.4V3.5z" transform="scale(0.86) translate(2,1.8)"/>
-  <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
-</svg>
-          </div>
-          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#0d0d0d] whitespace-nowrap">
-            Adventures <span class="text-[#10a37f]">Tools</span>
-          </span>
-        </a>
-      </div>
-
-      <!-- Center / Right: Search Box -->
-      <div class="flex-1 max-w-md mx-1">
-        <div class="relative">
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
+      <div class="flex items-center gap-2 flex-1 justify-end max-w-xs">
+        <div class="relative flex-1 max-w-[165px] sm:max-w-[210px]">
+          <svg class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
           <input
-            id="globalToolSearch"
-            type="search"
-            oninput="filterToolsCatalog(this.value)"
-            placeholder="Search tools (PDF, compress, age, QR, JSON)..."
-            class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100/90 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-[#10a37f] text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition"
+            id="toolSearch"
+            type="text"
+            placeholder="Search tools..."
+            oninput="filterTools(this.value)"
+            class="w-full pl-8 pr-2.5 py-1.5 text-xs sm:text-sm rounded-full border border-purple-200/70 dark:border-purple-800/60 focus:outline-none focus:border-purple-500"
+            style="background: var(--input-bg); color: var(--text-main);"
           />
         </div>
+
+        <button
+          id="themeToggle"
+          onclick="toggleTheme()"
+          aria-label="Toggle Dark Mode"
+          class="w-9 h-9 rounded-full flex items-center justify-center border border-purple-200/70 dark:border-purple-800/60 shrink-0 transition hover:scale-105"
+          style="background: var(--input-bg);"
+        >
+          <span id="themeIcon" class="text-sm">🌙</span>
+        </button>
+
+        <button
+          onclick="toggleMenu(true)"
+          aria-label="Open Menu"
+          class="w-9 h-9 rounded-full brand-pill text-white flex items-center justify-center shrink-0 shadow-sm hover:opacity-95 transition"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
+    </header>
 
-      <!-- Desktop Quick Menu -->
-      <nav class="hidden xl:flex items-center gap-1 overflow-x-auto">
-        <a href="./index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0d0d0d] text-white whitespace-nowrap shrink-0 transition">JPG to PDF Converter</a><a href="./compress.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">Smart Image Compressor</a><a href="./calculators.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">Quick Calculators</a><a href="./checklists.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">Travel & Daily Checklists</a><a href="./text-formatter.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">Text & Case Formatter</a><a href="./qr-generator.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">QR Code Generator</a><a href="./password-generator.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">Password & PIN Generator</a><a href="./data-converter.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">JSON / CSV / Base64</a>
-      </nav>
-    </div>
-  </header>
+    <!-- Direct 4 Columns Across x 2 Rows Down Tool Grid (8 Non-Active Tools) -->
+    <section aria-label="Available Tools Grid" class="mb-5">
+      <div id="toolsGrid" class="grid grid-cols-4 gap-2 sm:gap-3"></div>
+      <p id="noSearchMatch" class="hidden text-center text-xs py-3" style="color: var(--text-muted);">No matching tool found. Try another keyword.</p>
+    </section>
 
-  <!-- Slide-out Menu Drawer -->
-  <div id="siteMenuBackdrop" onclick="toggleSiteMenu(false)" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs"></div>
-  <aside id="siteMenuDrawer" class="hidden fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
-    <div>
-      <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+    <!-- Hero Pill & Active Tool Title -->
+    <section class="text-center mb-4 px-1">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-card text-[11px] sm:text-xs font-semibold mb-2.5" style="color: var(--accent-primary);">
+        <span>✨ Friendly Browser Utilities</span>
+        <span>•</span>
+        <span>100% Client-Side</span>
+      </div>
+      <h1 id="activeToolHeading" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5">
+        JPG to PDF <span class="title-accent">Converter</span>
+      </h1>
+      <p id="activeToolSub" class="text-xs sm:text-sm max-w-xl mx-auto leading-relaxed" style="color: var(--text-muted);">
+        Turn your photos into clean, shareable PDFs in seconds and download directly—your files never leave your device.
+      </p>
+    </section>
+
+    <!-- Active Tool Interactive Workspace Card -->
+    <main id="workspaceCard" class="glass-card rounded-3xl p-4 sm:p-6 mb-5"></main>
+
+    <!-- Privacy First Card -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6 mb-5">
+      <p class="text-[11px] font-extrabold tracking-widest uppercase mb-1" style="color: var(--accent-primary);">PRIVACY FIRST</p>
+      <h2 class="text-lg sm:text-xl font-extrabold mb-1.5">Processed right inside your browser</h2>
+      <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+        Adventures Tools runs 100% client-side in your browser tab—your photos, PDFs, and documents are never uploaded to or stored on external servers.
+      </p>
+    </section>
+
+    <!-- Mandatory Bottom Note -->
+    <footer class="text-center pt-1 pb-4">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold" style="color: var(--text-muted);">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>100% Free — We do not store your documents on any server.</span>
+      </div>
+      <p class="text-[11px] mt-2.5" style="color: var(--text-muted);">© 2026 Adventures Tools. All browser processing stays on your device.</p>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Information Drawer -->
+  <div id="menuOverlay" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) toggleMenu(false)">
+    <div class="glass-card rounded-3xl max-w-md w-full p-5 sm:p-6 relative shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-full bg-[#10a37f] flex items-center justify-center">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M12 3.5c2.2 0 4 1.8 4 4v2.1l1.8-1.1a4 4 0 0 1 5.5 1.5 4 4 0 0 1-1.5 5.5L18 16.5l1.8 1a4 4 0 0 1 1.5 5.5 4 4 0 0 1-5.5 1.5L14 23.4v-2.1l-1.8 1.1a4 4 0 0 1-5.5-1.5 4 4 0 0 1 1.5-5.5L10 14.3l-1.8-1a4 4 0 0 1-1.5-5.5 4 4 0 0 1 5.5-1.5L12 7.4V3.5z" transform="scale(0.86) translate(2,1.8)"/>
-  <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
-</svg>
-          </div>
-          <span class="font-extrabold text-base text-slate-900">Adventures Tools Menu</span>
+          <div class="w-7 h-7 rounded-lg brand-pill flex items-center justify-center text-white font-bold text-xs">AT</div>
+          <h3 class="font-extrabold text-base">Adventures Tools Info</h3>
         </div>
-        <button type="button" onclick="toggleSiteMenu(false)" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">✕</button>
+        <button onclick="toggleMenu(false)" class="w-8 h-8 rounded-full flex items-center justify-center border border-purple-200 dark:border-purple-800 text-sm font-bold">✕</button>
       </div>
-      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2">All Browser Tools</p>
-      <div class="space-y-1">
-        <a href="./index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#10a37f]/10 text-[#0b7a5f]"><span class="text-base">📄</span><span>JPG to PDF Converter</span></a><a href="./compress.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="text-base">🗜️</span><span>Smart Image Compressor</span></a><a href="./calculators.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="text-base">🧮</span><span>Quick Calculators</span></a><a href="./checklists.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="text-base">✅</span><span>Travel & Daily Checklists</span></a><a href="./text-formatter.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="text-base">✍️</span><span>Text & Case Formatter</span></a><a href="./qr-generator.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="text-base">📱</span><span>QR Code Generator</span></a><a href="./password-generator.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="text-base">🔐</span><span>Password & PIN Generator</span></a><a href="./data-converter.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="text-base">⚙️</span><span>JSON / CSV / Base64</span></a>
+      <div class="flex flex-wrap gap-1.5 mb-4">
+        <button onclick="showInfoTab('about')" class="info-tab px-3 py-1 rounded-full text-xs font-bold brand-pill text-white" data-tab="about">About Us</button>
+        <button onclick="showInfoTab('privacy')" class="info-tab px-3 py-1 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40" data-tab="privacy">Privacy Policy</button>
+        <button onclick="showInfoTab('disclaimer')" class="info-tab px-3 py-1 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40" data-tab="disclaimer">Disclaimer</button>
+        <button onclick="showInfoTab('terms')" class="info-tab px-3 py-1 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40" data-tab="terms">Terms</button>
+        <button onclick="showInfoTab('contact')" class="info-tab px-3 py-1 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40" data-tab="contact">Contact</button>
       </div>
+      <div id="infoTabBody" class="text-xs sm:text-sm leading-relaxed space-y-2" style="color: var(--text-muted);"></div>
     </div>
-    <div class="pt-4 mt-6 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
-      <a href="#about-section" onclick="toggleSiteMenu(false)" class="block py-1 hover:text-slate-900 font-medium">About Adventures Tools</a>
-      <a href="#disclaimer-section" onclick="toggleSiteMenu(false)" class="block py-1 hover:text-slate-900 font-medium">Disclaimer</a>
-      <a href="#terms-section" onclick="toggleSiteMenu(false)" class="block py-1 hover:text-slate-900 font-medium">Privacy &amp; Basic Terms</a>
-    </div>
-  </aside>
-
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-7">
-    <!-- Top All-Tools Box Showcase (Always immediately visible on opening the site) -->
-    <section id="all-tools-catalog" class="mb-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10a37f]/10 text-[#0b7a5f] text-xs font-bold mb-2">
-            <span>✦ Adventures Tools Suite</span>
-            <span>•</span>
-            <span>8 Free Tools</span>
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">All Tools at a Glance</h1>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Pick any tool below—everything runs smoothly right in your browser.</p>
-        </div>
-      </div>
-
-      <div id="toolsCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="./index.html#workspace" data-tool-card data-search="jpg to pdf converter combine jpg, png & webp photos into a clean pdf with page reordering and rotation. jpg pdf image document reorder rotate merge" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200/70 group-hover:scale-105 transition-transform">
-                <span>📄</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">PDF & Docs</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">JPG to PDF Converter</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Combine JPG, PNG & WEBP photos into a clean PDF with page reordering and rotation.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-        
-
-        <a href="./compress.html#workspace" data-tool-card data-search="smart image compressor shrink photo file sizes for forms, whatsapp, and emails while keeping clarity. compress image photo size reduce kb mb jpg png webp" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-sky-50 to-cyan-100 border border-sky-200/70 group-hover:scale-105 transition-transform">
-                <span>🗜️</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Images</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">Smart Image Compressor</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Shrink photo file sizes for forms, WhatsApp, and emails while keeping clarity.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-        
-
-        <a href="./calculators.html#workspace" data-tool-card data-search="quick calculators age calculator, percentage & marks, gst & discount, and group bill split. calculator age percentage gst discount bill split marks" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-violet-50 to-purple-100 border border-violet-200/70 group-hover:scale-105 transition-transform">
-                <span>🧮</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Math & Finance</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">Quick Calculators</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Age calculator, percentage & marks, GST & discount, and group bill split.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-        
-
-        <a href="./checklists.html#workspace" data-tool-card data-search="travel & daily checklists ready-made travel, daily routine, and exam checklists auto-saved in browser. checklist travel packing daily todo tasks exam list" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-amber-50 to-orange-100 border border-amber-200/70 group-hover:scale-105 transition-transform">
-                <span>✅</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Productivity</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">Travel & Daily Checklists</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Ready-made travel, daily routine, and exam checklists auto-saved in browser.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-        
-
-        <a href="./text-formatter.html#workspace" data-tool-card data-search="text & case formatter convert uppercase, lowercase, title case, clean extra spaces, and count words. text case uppercase lowercase title word counter spaces clean" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-rose-50 to-pink-100 border border-rose-200/70 group-hover:scale-105 transition-transform">
-                <span>✍️</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Text & Writing</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">Text & Case Formatter</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Convert UPPERCASE, lowercase, Title Case, clean extra spaces, and count words.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-        
-
-        <a href="./qr-generator.html#workspace" data-tool-card data-search="qr code generator create custom png qr codes for website urls, text notes, and wi-fi logins. qr code generator wifi link url png scan" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-indigo-50 to-blue-100 border border-indigo-200/70 group-hover:scale-105 transition-transform">
-                <span>📱</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Utilities</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">QR Code Generator</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Create custom PNG QR codes for website URLs, text notes, and Wi-Fi logins.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-        
-
-        <a href="./password-generator.html#workspace" data-tool-card data-search="password & pin generator generate strong random passwords and numeric pins locally via web crypto. password pin generator random strong security crypto" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-slate-100 to-zinc-200 border border-slate-300/70 group-hover:scale-105 transition-transform">
-                <span>🔐</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Security</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">Password & PIN Generator</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Generate strong random passwords and numeric PINs locally via Web Crypto.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-        
-
-        <a href="./data-converter.html#workspace" data-tool-card data-search="json / csv / base64 format or minify json, convert json ↔ csv, and encode or decode base64. json csv base64 format minify convert encode decode" class="tool-card rounded-2xl p-5 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="sticker-badge bg-gradient-to-br from-lime-50 to-emerald-100 border border-lime-200/70 group-hover:scale-105 transition-transform">
-                <span>⚙️</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Developer</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900 group-hover:text-[#0e8c6d] transition">JSON / CSV / Base64</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Format or minify JSON, convert JSON ↔ CSV, and encode or decode Base64.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0e8c6d]">
-            <span>Open Tool</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
-        </a>
-      </div>
-
-      <div id="searchEmptyState" class="hidden mt-4 p-6 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-500">
-        No matching tool found. Try searching for <strong>PDF</strong>, <strong>Compressor</strong>, <strong>Age</strong>, <strong>Checklist</strong>, <strong>Text</strong>, <strong>QR</strong>, <strong>Password</strong>, or <strong>JSON</strong>.
-      </div>
-    </section>
-
-    <!-- Active Tool Workspace -->
-    <section id="workspace" class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-xs">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-wider text-[#0e8c6d]">Active Tool</span>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">📄 JPG to PDF Converter</h2>
-      <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Select JPG, PNG, or WEBP photos, reorder pages, rotate, and download as PDF.</p>
-    </div>
-    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">100% Browser-Based</span>
   </div>
 
-  <div id="dropzone" class="border-2 border-dashed border-slate-300 hover:border-[#10a37f] rounded-2xl p-7 sm:p-9 text-center transition cursor-pointer bg-slate-50/70">
-    <input id="fileInput" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" multiple class="hidden" />
-    <div class="sticker-badge bg-emerald-50 border border-emerald-200 mx-auto mb-3">📄</div>
-    <p class="text-base font-bold text-slate-900">Drop your JPG, PNG, or WEBP images here</p>
-    <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">Combine multiple photos into one PDF document</p>
-    <button id="selectBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#0d0d0d] hover:bg-[#10a37f] text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
-      + Select Images
-    </button>
-  </div>
-
-  <div id="imagesContainer" class="hidden mt-7">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="flex items-center gap-2">
-        <h3 class="text-base font-bold text-slate-900">Pages Queue</h3>
-        <span id="pageCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#10a37f]/15 text-[#0b7a5f]">0 pages</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="addMoreBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50 cursor-pointer">+ Add More</button>
-        <button id="clearAllBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer">Clear All</button>
-      </div>
-    </div>
-
-    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"></div>
-
-    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
-      <div>
-        <label for="pdfName" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">File Name</label>
-        <input id="pdfName" type="text" value="adventures-tools-document" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
-      </div>
-      <div>
-        <label for="pageSize" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Page Size</label>
-        <select id="pageSize" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
-          <option value="a4" selected>A4</option>
-          <option value="letter">US Letter</option>
-          <option value="fit">Fit to Image</option>
-        </select>
-      </div>
-      <div>
-        <label for="orientation" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Orientation</label>
-        <select id="orientation" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
-          <option value="portrait" selected>Portrait</option>
-          <option value="landscape">Landscape</option>
-        </select>
-      </div>
-      <div>
-        <label for="marginSize" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Margin</label>
-        <select id="marginSize" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
-          <option value="10" selected>Small (10mm)</option>
-          <option value="0">None (0mm)</option>
-          <option value="20">Large (20mm)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p id="statusText" class="text-xs sm:text-sm text-slate-600">Ready to generate your PDF locally.</p>
-      <button id="convertBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#10a37f] hover:bg-[#0e8c6d] text-white font-bold text-sm transition cursor-pointer">
-        Download PDF Now
-      </button>
-    </div>
-  </div>
-    </section>
-  </main>
-
-  <footer class="bg-white border-t border-slate-200 mt-14 pt-10 pb-8 px-4 sm:px-6 text-xs sm:text-sm text-slate-600">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-100">
-        <div id="about-section">
-          <div class="flex items-center gap-2 mb-2.5">
-            <div class="w-7 h-7 rounded-full bg-[#10a37f] flex items-center justify-center">
-              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg>
-            </div>
-            <h3 class="font-bold text-slate-900 text-sm">About Adventures Tools</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Adventures Tools is a collection of fast, free, everyday browser utilities designed for students, creators, and daily tasks. Every tool runs locally in your browser without requiring sign-up.
-          </p>
-        </div>
-
-        <div id="disclaimer-section">
-          <h3 class="font-bold text-slate-900 text-sm mb-2.5">Disclaimer</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            All calculators, converters, and generators are provided "as is" for general convenience and informational use. Always double-check important financial, tax, exam, or official document outputs before relying on them.
-          </p>
-        </div>
-
-        <div id="terms-section">
-          <h3 class="font-bold text-slate-900 text-sm mb-2.5">Privacy &amp; Basic Info</h3>
-          <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
-            <li>• <strong>Local Processing:</strong> Images, text, and calculations stay in your browser session.</li>
-            <li>• <strong>Browser Storage:</strong> Checklists may use localStorage on your device.</li>
-            <li>• <strong>Free to Use:</strong> No account or subscription needed.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <div class="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1.5">
-          <a href="./index.html" class="hover:text-slate-900 font-medium">Home</a>
-          <a href="./compress.html" class="hover:text-slate-900 font-medium">Compressor</a>
-          <a href="./calculators.html" class="hover:text-slate-900 font-medium">Calculators</a>
-          <a href="./checklists.html" class="hover:text-slate-900 font-medium">Checklists</a>
-          <a href="./text-formatter.html" class="hover:text-slate-900 font-medium">Text Tools</a>
-          <a href="./qr-generator.html" class="hover:text-slate-900 font-medium">QR Code</a>
-          <a href="./password-generator.html" class="hover:text-slate-900 font-medium">Password</a>
-          <a href="./data-converter.html" class="hover:text-slate-900 font-medium">Data Tools</a>
-        </div>
-        <p>© 2026 Adventures Tools. Simple browser utilities.</p>
-      </div>
-    </div>
-  </footer>
   <script>
-    function toggleSiteMenu(forceState) {
-      const drawer = document.getElementById('siteMenuDrawer');
-      const backdrop = document.getElementById('siteMenuBackdrop');
-      if (!drawer || !backdrop) return;
-      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !shouldOpen);
-      backdrop.classList.toggle('hidden', !shouldOpen);
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    function filterToolsCatalog(query) {
-      const q = (query || '').trim().toLowerCase();
-      const cards = document.querySelectorAll('[data-tool-card]');
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const hay = card.getAttribute('data-search') || '';
-        const match = !q || hay.includes(q);
-        card.classList.toggle('hidden', !match);
-        if (match) visibleCount++;
-      });
-      const emptyMsg = document.getElementById('searchEmptyState');
-      if (emptyMsg) {
-        emptyMsg.classList.toggle('hidden', visibleCount > 0);
+    const TOOLS = [
+      {
+        id: 'jpg-to-pdf',
+        name: 'JPG to PDF',
+        titleMain: 'JPG to PDF',
+        titleAccent: 'Converter',
+        subtitle: 'Turn your photos into clean, shareable PDFs in seconds and download directly—your files never leave your device.',
+        keywords: 'jpg png webp image photo pdf convert',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="8" width="24" height="22" rx="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="11" cy="15" r="2.5" fill="#FDE047"/>
+          <path d="M7 26L14 19L19 24L22 21L26 26H7Z" fill="#0284C7"/>
+          <rect x="21" y="18" width="23" height="22" rx="5" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="32.5" y="32" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="sans-serif">PDF</text>
+        </svg>`
+      },
+      {
+        id: 'pdf-to-jpg',
+        name: 'PDF to JPG',
+        titleMain: 'PDF to JPG',
+        titleAccent: 'Extractor',
+        subtitle: 'Render every page of your PDF into crisp, high-resolution JPG images right inside your browser.',
+        keywords: 'pdf image jpg extract pages render',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="5" y="7" width="22" height="26" rx="5" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="16" y="23" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800" font-family="sans-serif">PDF</text>
+          <rect x="21" y="17" width="22" height="24" rx="5" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="28" cy="24" r="2.3" fill="#FEF08A"/>
+          <path d="M24 36L30 29L35 34L38 31L41 36H24Z" fill="#047857"/>
+        </svg>`
+      },
+      {
+        id: 'image-compressor',
+        name: 'Image Compressor',
+        titleMain: 'Smart Image',
+        titleAccent: 'Compressor',
+        subtitle: 'Shrink JPG, PNG, and WEBP file sizes instantly while keeping visual sharpness intact.',
+        keywords: 'compress reduce size optimize jpg png webp photo',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="6" width="36" height="36" rx="10" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M15 15L21 21M21 21H16M21 21V16" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M33 33L27 27M27 27H32M27 27V32" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M33 15L27 21M27 21H32M27 21V16" stroke="#FEF08A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        id: 'merge-pdf',
+        name: 'Merge PDF',
+        titleMain: 'Merge PDF',
+        titleAccent: 'Combiner',
+        subtitle: 'Combine multiple PDF documents into a single seamless PDF file with zero server uploads.',
+        keywords: 'merge combine join pdf documents',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="8" width="22" height="26" rx="5" fill="#6366F1" stroke="#FFFFFF" stroke-width="2.5"/>
+          <rect x="20" y="14" width="22" height="26" rx="5" fill="#EC4899" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M31 22V32M26 27H36" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'word-to-pdf',
+        name: 'Word to PDF',
+        titleMain: 'Word & Text to',
+        titleAccent: 'PDF',
+        subtitle: 'Convert .DOCX Word documents or plain .TXT notes directly into clean PDF files in your browser.',
+        keywords: 'word docx txt document to pdf convert',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="7" y="6" width="34" height="36" rx="8" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" font-family="sans-serif">W</text>
+          <circle cx="36" cy="36" r="7" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M33.5 36H38.5M36.5 33.5L39 36L36.5 38.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        id: 'qr-generator',
+        name: 'QR Generator',
+        titleMain: 'Instant QR',
+        titleAccent: 'Generator',
+        subtitle: 'Generate high-contrast downloadable PNG QR codes for links, Wi-Fi, text, or contact info.',
+        keywords: 'qr code barcode link url generator png',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="6" width="36" height="36" rx="9" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"/>
+          <rect x="12" y="12" width="9" height="9" rx="2" stroke="#38BDF8" stroke-width="2.4"/>
+          <rect x="27" y="12" width="9" height="9" rx="2" stroke="#F472B6" stroke-width="2.4"/>
+          <rect x="12" y="27" width="9" height="9" rx="2" stroke="#34D399" stroke-width="2.4"/>
+          <rect x="27" y="27" width="4" height="4" fill="#FACC15"/>
+          <rect x="33" y="33" width="4" height="4" fill="#FFFFFF"/>
+        </svg>`
+      },
+      {
+        id: 'bg-remover',
+        name: 'BG Remover',
+        titleMain: 'Smart Background',
+        titleAccent: 'Remover',
+        subtitle: 'Remove solid or light backdrops from logos and portraits locally and export transparent PNGs.',
+        keywords: 'background remove transparent png cutout photo',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="6" width="36" height="36" rx="10" fill="#D946EF" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="24" cy="19" r="5.5" fill="#FFFFFF"/>
+          <path d="M14 35C14 29.8 18.5 26.5 24 26.5C29.5 26.5 34 29.8 34 35" fill="#FFFFFF"/>
+          <path d="M35 11L36.2 13.8L39 15L36.2 16.2L35 19L33.8 16.2L31 15L33.8 13.8L35 11Z" fill="#FEF08A"/>
+        </svg>`
+      },
+      {
+        id: 'text-to-speech',
+        name: 'Text to Speech',
+        titleMain: 'Natural Text to',
+        titleAccent: 'Speech',
+        subtitle: 'Listen to any article, script, or study notes aloud using your device’s built-in speech voices.',
+        keywords: 'tts voice read aloud audio speech speaker',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="6" width="36" height="36" rx="10" fill="#06B6D4" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M14 20H19L26 14V34L19 28H14V20Z" fill="#FFFFFF"/>
+          <path d="M30 19C31.8 20.8 31.8 27.2 30 29" stroke="#FEF08A" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M34 15.5C37.2 19.2 37.2 28.8 34 32.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'unit-converter',
+        name: 'Unit Converter',
+        titleMain: 'Quick Unit',
+        titleAccent: 'Converter',
+        subtitle: 'Convert length, weight, temperature, and digital storage values instantaneously offline.',
+        keywords: 'unit converter length weight temperature mb gb km',
+        sticker: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="13" width="36" height="22" rx="6" fill="#F97316" stroke="#FFFFFF" stroke-width="2.5"/>
+          <line x1="13" y1="13" x2="13" y2="21" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="19" y1="13" x2="19" y2="18" stroke="#FEF08A" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="25" y1="13" x2="25" y2="22" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="31" y1="13" x2="31" y2="18" stroke="#FEF08A" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="37" y1="13" x2="37" y2="21" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`
       }
-      if (q && visibleCount > 0) {
-        const catalogEl = document.getElementById('all-tools-catalog');
-        if (catalogEl) {
-          catalogEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-    }
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script>
-    const fileInput = document.getElementById('fileInput');
-    const selectBtn = document.getElementById('selectBtn');
-    const addMoreBtn = document.getElementById('addMoreBtn');
-    const clearAllBtn = document.getElementById('clearAllBtn');
-    const dropzone = document.getElementById('dropzone');
-    const imagesContainer = document.getElementById('imagesContainer');
-    const cardsGrid = document.getElementById('cardsGrid');
-    const pageCountBadge = document.getElementById('pageCountBadge');
-    const convertBtn = document.getElementById('convertBtn');
-    const statusText = document.getElementById('statusText');
-    let items = [];
+    ];
 
-    selectBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
-    addMoreBtn.addEventListener('click', () => fileInput.click());
-    dropzone.addEventListener('click', () => fileInput.click());
-    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('border-[#10a37f]'); });
-    dropzone.addEventListener('dragleave', () => { dropzone.classList.remove('border-[#10a37f]'); });
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('border-[#10a37f]');
-      if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
-    });
-    fileInput.addEventListener('change', (e) => {
-      if (e.target.files?.length) handleFiles(e.target.files);
-      fileInput.value = '';
-    });
-    clearAllBtn.addEventListener('click', () => { items = []; render(); });
+    let activeToolId = 'jpg-to-pdf';
+    let searchQuery = '';
 
-    function formatBytes(bytes) {
-      if (!bytes) return '0 KB';
-      const kb = bytes / 1024;
-      return kb < 1024 ? `${kb.toFixed(1)} KB` : `${(kb / 1024).toFixed(2)} MB`;
-    }
+    function renderGrid() {
+      const grid = document.getElementById('toolsGrid');
+      const noMatch = document.getElementById('noSearchMatch');
+      const otherTools = TOOLS.filter(t => t.id !== activeToolId);
+      const filtered = searchQuery.trim()
+        ? otherTools.filter(t => (t.name + ' ' + t.keywords).toLowerCase().includes(searchQuery.toLowerCase()))
+        : otherTools;
 
-    async function handleFiles(fileList) {
-      const validFiles = Array.from(fileList).filter((f) => ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(f.type));
-      for (const file of validFiles) {
-        const dataUrl = await new Promise((res, rej) => {
-          const r = new FileReader();
-          r.onload = () => res(r.result);
-          r.onerror = rej;
-          r.readAsDataURL(file);
-        });
-        const dims = await new Promise((res) => {
-          const img = new Image();
-          img.onload = () => res({ width: img.naturalWidth || 800, height: img.naturalHeight || 600 });
-          img.onerror = () => res({ width: 800, height: 600 });
-          img.src = dataUrl;
-        });
-        items.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2,7)}`, file, dataUrl, rotation: 0, ...dims });
-      }
-      render();
-    }
-
-    function moveItem(index, delta) {
-      const target = index + delta;
-      if (target < 0 || target >= items.length) return;
-      [items[index], items[target]] = [items[target], items[index]];
-      render();
-    }
-
-    function rotateItem(index) {
-      items[index].rotation = (items[index].rotation + 90) % 360;
-      render();
-    }
-
-    function removeItem(index) {
-      items.splice(index, 1);
-      render();
-    }
-
-    function render() {
-      if (!items.length) {
-        imagesContainer.classList.add('hidden');
-        cardsGrid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noMatch.classList.remove('hidden');
         return;
       }
-      imagesContainer.classList.remove('hidden');
-      pageCountBadge.textContent = `${items.length} ${items.length === 1 ? 'page' : 'pages'}`;
-      statusText.textContent = `Ready to convert ${items.length} image(s) into PDF.`;
-      cardsGrid.innerHTML = items.map((item, idx) => `
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Page ${idx + 1}</span>
-              <span class="text-xs text-slate-500">${formatBytes(item.file.size)}</span>
-            </div>
-            <div class="h-36 rounded-xl bg-white border border-slate-200/70 flex items-center justify-center overflow-hidden mb-2.5">
-              <img src="${item.dataUrl}" alt="${item.file.name}" class="max-h-full max-w-full object-contain transition-transform" style="transform: rotate(${item.rotation}deg);" />
-            </div>
-            <p class="text-xs font-semibold text-slate-800 truncate mb-2.5">${item.file.name}</p>
+      noMatch.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(tool => `
+        <button
+          onclick="selectTool('${tool.id}')"
+          class="tool-tile rounded-2xl px-1.5 py-2.5 sm:p-3.5 flex flex-col items-center justify-center text-center gap-1.5 focus:outline-none"
+        >
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-50/90 dark:bg-slate-800/90 border border-purple-200/60 dark:border-purple-700/40 flex items-center justify-center shadow-xs">
+            ${tool.sticker}
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-slate-200/70">
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 disabled:opacity-35 cursor-pointer">←</button>
-              <button type="button" onclick="moveItem(${idx}, 1)" ${idx === items.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 disabled:opacity-35 cursor-pointer">→</button>
-              <button type="button" onclick="rotateItem(${idx})" class="px-2 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 cursor-pointer">↻ ${item.rotation}°</button>
-            </div>
-            <button type="button" onclick="removeItem(${idx})" class="px-2 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 cursor-pointer">✕</button>
-          </div>
-        </div>
+          <span class="text-[11px] sm:text-xs font-bold leading-tight line-clamp-2">${tool.name}</span>
+        </button>
       `).join('');
     }
 
-    function getRotatedDataUrl(item) {
-      return new Promise((resolve) => {
-        const fmt = item.file.type.includes('png') ? 'PNG' : item.file.type.includes('webp') ? 'WEBP' : 'JPEG';
-        if (item.rotation === 0) {
-          resolve({ dataUrl: item.dataUrl, width: item.width, height: item.height, format: fmt });
-          return;
-        }
-        const img = new Image();
-        img.onload = () => {
-          const rad = (item.rotation * Math.PI) / 180;
-          const swap = item.rotation === 90 || item.rotation === 270;
-          const cw = swap ? img.naturalHeight : img.naturalWidth;
-          const ch = swap ? img.naturalWidth : img.naturalHeight;
-          const canvas = document.createElement('canvas');
-          canvas.width = cw;
-          canvas.height = ch;
-          const ctx = canvas.getContext('2d');
-          ctx.translate(cw / 2, ch / 2);
-          ctx.rotate(rad);
-          ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
-          resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.92), width: cw, height: ch, format: 'JPEG' });
-        };
-        img.src = item.dataUrl;
+    function filterTools(val) {
+      searchQuery = val;
+      renderGrid();
+    }
+
+    function selectTool(id) {
+      activeToolId = id;
+      const tool = TOOLS.find(t => t.id === id) || TOOLS[0];
+      document.getElementById('activeToolHeading').innerHTML = `${tool.titleMain} <span class="title-accent">${tool.titleAccent}</span>`;
+      document.getElementById('activeToolSub').textContent = tool.subtitle;
+      renderGrid();
+      renderWorkspace(id);
+    }
+
+    function renderWorkspace(id) {
+      const ws = document.getElementById('workspaceCard');
+
+      if (id === 'jpg-to-pdf') {
+        ws.innerHTML = `
+          <div id="jpgDrop" class="drop-zone rounded-2xl p-6 sm:p-8 text-center cursor-pointer" onclick="document.getElementById('jpgInput').click()">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-purple-100/80 dark:bg-purple-900/40 flex items-center justify-center">
+              ${TOOLS[0].sticker}
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold mb-1">Drop your JPG, PNG, or WEBP images here</h3>
+            <p class="text-xs sm:text-sm mb-4" style="color: var(--text-muted);">Or pick multiple images from your device to combine directly into one PDF</p>
+            <button type="button" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md">+ Select Images</button>
+            <input id="jpgInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden" onchange="handleJpgFiles(this.files)" />
+          </div>
+
+          <div id="jpgControls" class="hidden mt-5 pt-5 border-t border-purple-200/60 dark:border-purple-800/50 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-purple-50/80 dark:bg-purple-950/40">
+              <span id="jpgFileSummary" class="text-xs sm:text-sm font-bold">0 images selected</span>
+              <button type="button" onclick="clearJpgSelection()" class="text-xs font-bold text-rose-600 hover:underline">Clear</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Page Size</label>
+                <select id="pdfPageSize" class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);">
+                  <option value="a4">A4 (Standard)</option>
+                  <option value="letter">US Letter</option>
+                  <option value="fit">Fit to Image</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Orientation</label>
+                <select id="pdfOrientation" class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);">
+                  <option value="p">Portrait</option>
+                  <option value="l">Landscape</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Margin</label>
+                <select id="pdfMargin" class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);">
+                  <option value="10">Clean Margin (10mm)</option>
+                  <option value="0">Full Bleed (No Margin)</option>
+                  <option value="20">Wide Margin (20mm)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="pdfFileName" type="text" value="adventures-tools-document" placeholder="Output PDF filename" class="flex-1 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);" />
+              <button type="button" id="convertJpgBtn" onclick="convertJpgToPdf()" class="brand-pill text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:opacity-95 transition">
+                Convert & Download PDF
+              </button>
+            </div>
+            <p id="jpgStatus" class="text-xs font-semibold text-emerald-600 hidden"></p>
+          </div>
+        `;
+        setupDropZone('jpgDrop', handleJpgFiles);
+      } else if (id === 'pdf-to-jpg') {
+        ws.innerHTML = `
+          <div id="pdf2jpgDrop" class="drop-zone rounded-2xl p-6 sm:p-8 text-center cursor-pointer" onclick="document.getElementById('pdf2jpgInput').click()">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-rose-100/80 dark:bg-rose-900/30 flex items-center justify-center">
+              ${TOOLS[1].sticker}
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold mb-1">Select a PDF to extract JPG pages</h3>
+            <p class="text-xs sm:text-sm mb-4" style="color: var(--text-muted);">Renders every page locally at crisp quality</p>
+            <button type="button" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">+ Choose PDF File</button>
+            <input id="pdf2jpgInput" type="file" accept="application/pdf" class="hidden" onchange="handlePdfToJpg(this.files[0])" />
+          </div>
+          <div id="pdf2jpgStatus" class="text-xs font-semibold mt-3 hidden"></div>
+          <div id="pdf2jpgResults" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4"></div>
+        `;
+        setupDropZone('pdf2jpgDrop', files => handlePdfToJpg(files[0]));
+      } else if (id === 'image-compressor') {
+        ws.innerHTML = `
+          <div id="compDrop" class="drop-zone rounded-2xl p-6 sm:p-8 text-center cursor-pointer" onclick="document.getElementById('compInput').click()">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-100/80 dark:bg-emerald-900/30 flex items-center justify-center">
+              ${TOOLS[2].sticker}
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold mb-1">Drop an image to compress</h3>
+            <p class="text-xs sm:text-sm mb-4" style="color: var(--text-muted);">Adjust quality slider & download optimized JPG/WEBP</p>
+            <button type="button" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">+ Select Image</button>
+            <input id="compInput" type="file" accept="image/*" class="hidden" onchange="loadCompressImage(this.files[0])" />
+          </div>
+          <div id="compPanel" class="hidden mt-4 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span>Compression Quality: <span id="compQualVal">75%</span></span>
+              <span id="compSizeInfo" class="text-emerald-600"></span>
+            </div>
+            <input id="compSlider" type="range" min="15" max="95" value="75" oninput="updateCompression(this.value)" class="w-full accent-purple-600" />
+            <a id="compDownload" download="compressed-image.jpg" class="inline-block brand-pill text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md">Download Compressed Image</a>
+          </div>
+        `;
+        setupDropZone('compDrop', files => loadCompressImage(files[0]));
+      } else if (id === 'merge-pdf') {
+        ws.innerHTML = `
+          <div id="mergeDrop" class="drop-zone rounded-2xl p-6 sm:p-8 text-center cursor-pointer" onclick="document.getElementById('mergeInput').click()">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-indigo-100/80 dark:bg-indigo-900/30 flex items-center justify-center">
+              ${TOOLS[3].sticker}
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold mb-1">Select 2 or more PDF files to merge</h3>
+            <p class="text-xs sm:text-sm mb-4" style="color: var(--text-muted);">Lossless client-side merging powered by pdf-lib</p>
+            <button type="button" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">+ Select PDFs</button>
+            <input id="mergeInput" type="file" accept="application/pdf" multiple class="hidden" onchange="prepareMergePdfs(this.files)" />
+          </div>
+          <div id="mergeControls" class="hidden mt-4 space-y-3">
+            <p id="mergeSummary" class="text-xs sm:text-sm font-bold"></p>
+            <button type="button" onclick="executeMergePdfs()" class="brand-pill text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md">Merge & Download PDF</button>
+            <p id="mergeStatus" class="text-xs font-semibold text-emerald-600 hidden"></p>
+          </div>
+        `;
+        setupDropZone('mergeDrop', prepareMergePdfs);
+      } else if (id === 'word-to-pdf') {
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <div class="drop-zone rounded-2xl p-5 text-center cursor-pointer" onclick="document.getElementById('wordInput').click()">
+              <div class="w-12 h-12 mx-auto mb-2 rounded-2xl bg-blue-100/80 dark:bg-blue-900/30 flex items-center justify-center">
+                ${TOOLS[4].sticker}
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold mb-1">Upload a .DOCX or .TXT file, or type below</h3>
+              <button type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold mt-1">+ Choose .DOCX / .TXT</button>
+              <input id="wordInput" type="file" accept=".docx,.txt" class="hidden" onchange="loadWordFile(this.files[0])" />
+            </div>
+            <textarea id="wordTextArea" rows="6" placeholder="Your document text appears here—or paste any text directly to export as a clean PDF..." class="w-full rounded-2xl p-3.5 text-xs sm:text-sm border border-purple-200 dark:border-purple-800 focus:outline-none focus:border-purple-500" style="background: var(--input-bg);"></textarea>
+            <button type="button" onclick="exportTextToPdf()" class="brand-pill text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md">Export as PDF</button>
+          </div>
+        `;
+      } else if (id === 'qr-generator') {
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Enter URL, text, or contact info</label>
+              <input id="qrText" type="text" value="https://adventurestools.github.io/AdventuresTools/" oninput="generateQrCode()" class="w-full rounded-xl px-3.5 py-2.5 text-xs sm:text-sm border border-purple-200 dark:border-purple-800 focus:outline-none focus:border-purple-500" style="background: var(--input-bg);" />
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div id="qrCanvasBox" class="p-3 bg-white rounded-2xl border border-purple-200 shadow-xs"></div>
+              <div class="space-y-2 text-center sm:text-left">
+                <p class="text-xs" style="color: var(--text-muted);">Live high-contrast QR code generated locally in your browser.</p>
+                <button type="button" onclick="downloadQrPng()" class="brand-pill text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md">Download QR PNG</button>
+              </div>
+            </div>
+          </div>
+        `;
+        setTimeout(generateQrCode, 20);
+      } else if (id === 'bg-remover') {
+        ws.innerHTML = `
+          <div class="drop-zone rounded-2xl p-6 text-center cursor-pointer" onclick="document.getElementById('bgInput').click()">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-fuchsia-100/80 dark:bg-fuchsia-900/30 flex items-center justify-center">
+              ${TOOLS[6].sticker}
+            </div>
+            <h3 class="text-base font-extrabold mb-1">Upload an image to remove light/solid background</h3>
+            <p class="text-xs mb-3" style="color: var(--text-muted);">Adjustable color tolerance with instant transparent PNG export</p>
+            <button type="button" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold">+ Choose Image</button>
+            <input id="bgInput" type="file" accept="image/*" class="hidden" onchange="loadBgImage(this.files[0])" />
+          </div>
+          <div id="bgPanel" class="hidden mt-4 space-y-3">
+            <label class="block text-xs font-bold">Color Tolerance: <span id="bgTolVal">35</span></label>
+            <input type="range" min="5" max="110" value="35" oninput="processBgRemoval(this.value)" class="w-full accent-purple-600" />
+            <canvas id="bgCanvas" class="max-h-60 mx-auto rounded-xl border border-purple-200 bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==')]"></canvas>
+            <div class="text-center">
+              <button type="button" onclick="downloadBgPng()" class="brand-pill text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md">Download Transparent PNG</button>
+            </div>
+          </div>
+        `;
+      } else if (id === 'text-to-speech') {
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <textarea id="ttsText" rows="5" placeholder="Type or paste text here to listen aloud..." class="w-full rounded-2xl p-3.5 text-xs sm:text-sm border border-purple-200 dark:border-purple-800 focus:outline-none focus:border-purple-500" style="background: var(--input-bg);">Welcome to Adventures Tools! All your browser utilities run 100% locally on your device with zero data storage.</textarea>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="speakText()" class="brand-pill text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md">▶ Speak Aloud</button>
+              <button type="button" onclick="window.speechSynthesis.cancel()" class="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold">■ Stop</button>
+              <label class="text-xs font-bold ml-auto flex items-center gap-2">Speed
+                <input id="ttsRate" type="range" min="0.7" max="1.6" step="0.1" value="1" class="w-24 accent-purple-600" />
+              </label>
+            </div>
+          </div>
+        `;
+      } else if (id === 'unit-converter') {
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Category</label>
+                <select id="unitCat" onchange="updateUnitOptions()" class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);">
+                  <option value="length">Length (m, km, ft, mi)</option>
+                  <option value="weight">Weight (kg, g, lb, oz)</option>
+                  <option value="data">Digital Data (MB, GB, KB)</option>
+                  <option value="temp">Temperature (°C, °F, K)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">From</label>
+                <select id="unitFrom" onchange="computeUnit()" class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">To</label>
+                <select id="unitTo" onchange="computeUnit()" class="w-full rounded-xl px-3 py-2 text-xs sm:text-sm border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);"></select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="unitInputVal" type="number" value="1" oninput="computeUnit()" class="rounded-xl px-3.5 py-2.5 text-sm font-bold border border-purple-200 dark:border-purple-800" style="background: var(--input-bg);" />
+              <div id="unitOutputVal" class="rounded-xl px-3.5 py-2.5 text-sm font-extrabold bg-purple-50/90 dark:bg-purple-950/40 flex items-center">Result</div>
+            </div>
+          </div>
+        `;
+        setTimeout(updateUnitOptions, 10);
+      }
+    }
+
+    function setupDropZone(zoneId, callback) {
+      const zone = document.getElementById(zoneId);
+      if (!zone) return;
+      ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('dragover'); }));
+      ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('dragover'); }));
+      zone.addEventListener('drop', e => {
+        if (e.dataTransfer.files && e.dataTransfer.files.length) callback(e.dataTransfer.files);
       });
     }
 
-    convertBtn.addEventListener('click', async () => {
-      if (!items.length) return;
-      const { jsPDF } = window.jspdf;
-      const rawName = (document.getElementById('pdfName').value || 'adventures-tools-document').trim().replace(/[^a-zA-Z0-9-_]/g, '-');
-      const pageSize = document.getElementById('pageSize').value;
-      const orientation = document.getElementById('orientation').value;
-      const margin = parseFloat(document.getElementById('marginSize').value || '0');
-      convertBtn.disabled = true;
-      convertBtn.textContent = 'Generating PDF...';
+    // --- JPG to PDF Direct Conversion (No Queue UI) ---
+    let selectedJpgFiles = [];
+    function handleJpgFiles(fileList) {
+      const valid = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (!valid.length) return;
+      selectedJpgFiles = valid;
+      document.getElementById('jpgControls').classList.remove('hidden');
+      document.getElementById('jpgFileSummary').textContent = `${valid.length} image${valid.length > 1 ? 's' : ''} ready for direct PDF conversion`;
+      document.getElementById('jpgStatus').classList.add('hidden');
+    }
+
+    function clearJpgSelection() {
+      selectedJpgFiles = [];
+      document.getElementById('jpgInput').value = '';
+      document.getElementById('jpgControls').classList.add('hidden');
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function convertJpgToPdf() {
+      if (!selectedJpgFiles.length) return;
+      const btn = document.getElementById('convertJpgBtn');
+      const status = document.getElementById('jpgStatus');
+      btn.disabled = true;
+      btn.textContent = 'Generating PDF...';
+
       try {
-        let doc = null;
-        for (let i = 0; i < items.length; i++) {
-          const p = await getRotatedDataUrl(items[i]);
+        const { jsPDF } = window.jspdf;
+        const pageSize = document.getElementById('pdfPageSize').value;
+        const orientation = document.getElementById('pdfOrientation').value;
+        const margin = parseFloat(document.getElementById('pdfMargin').value);
+        const rawName = (document.getElementById('pdfFileName').value || 'adventures-tools').trim().replace(/\.pdf$/i, '');
+
+        let pdf = null;
+
+        for (let i = 0; i < selectedJpgFiles.length; i++) {
+          const dataUrl = await readFileAsDataURL(selectedJpgFiles[i]);
+          const img = await loadImageElement(dataUrl);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0);
+          const jpegData = canvas.toDataURL('image/jpeg', 0.92);
+
           if (pageSize === 'fit') {
             const pxToMm = 0.264583;
-            const wmm = Math.max(20, p.width * pxToMm);
-            const hmm = Math.max(20, p.height * pxToMm);
-            const pw = wmm + margin * 2;
-            const ph = hmm + margin * 2;
-            const po = pw > ph ? 'landscape' : 'portrait';
-            if (i === 0) doc = new jsPDF({ orientation: po, unit: 'mm', format: [pw, ph] });
-            else doc.addPage([pw, ph], po);
-            doc.addImage(p.dataUrl, p.format, margin, margin, wmm, hmm);
+            const wMm = img.naturalWidth * pxToMm;
+            const hMm = img.naturalHeight * pxToMm;
+            const orient = wMm >= hMm ? 'l' : 'p';
+            if (i === 0) {
+              pdf = new jsPDF({ orientation: orient, unit: 'mm', format: [wMm, hMm] });
+            } else {
+              pdf.addPage([wMm, hMm], orient);
+            }
+            pdf.addImage(jpegData, 'JPEG', 0, 0, wMm, hMm);
           } else {
-            if (i === 0) doc = new jsPDF({ orientation, unit: 'mm', format: pageSize });
-            else doc.addPage(pageSize, orientation);
-            const pw = doc.internal.pageSize.getWidth();
-            const ph = doc.internal.pageSize.getHeight();
-            const aw = Math.max(10, pw - margin * 2);
-            const ah = Math.max(10, ph - margin * 2);
-            const r = Math.min(aw / p.width, ah / p.height);
-            const dw = p.width * r;
-            const dh = p.height * r;
-            doc.addImage(p.dataUrl, p.format, margin + (aw - dw) / 2, margin + (ah - dh) / 2, dw, dh);
+            if (i === 0) {
+              pdf = new jsPDF({ orientation, unit: 'mm', format: pageSize });
+            } else {
+              pdf.addPage(pageSize, orientation);
+            }
+            const pageW = pdf.internal.pageSize.getWidth();
+            const pageH = pdf.internal.pageSize.getHeight();
+            const availW = Math.max(10, pageW - margin * 2);
+            const availH = Math.max(10, pageH - margin * 2);
+            const ratio = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+            const drawW = img.naturalWidth * ratio;
+            const drawH = img.naturalHeight * ratio;
+            const x = (pageW - drawW) / 2;
+            const y = (pageH - drawH) / 2;
+            pdf.addImage(jpegData, 'JPEG', x, y, drawW, drawH);
           }
         }
-        doc.save(`${rawName || 'adventures-tools-document'}.pdf`);
-        statusText.textContent = `✅ Downloaded "${rawName || 'adventures-tools-document'}.pdf".`;
-      } catch (e) {
-        statusText.textContent = '⚠️ Could not create PDF.';
+
+        pdf.save(`${rawName}.pdf`);
+        status.textContent = `✓ Saved ${rawName}.pdf (${selectedJpgFiles.length} page${selectedJpgFiles.length > 1 ? 's' : ''}) locally.`;
+        status.classList.remove('hidden');
+      } catch (err) {
+        status.textContent = 'Could not convert images. Please try valid JPG/PNG files.';
+        status.classList.remove('hidden');
       } finally {
-        convertBtn.disabled = false;
-        convertBtn.textContent = 'Download PDF Now';
+        btn.disabled = false;
+        btn.textContent = 'Convert & Download PDF';
       }
-    });
+    }
+
+    // --- PDF to JPG ---
+    async function handlePdfToJpg(file) {
+      if (!file) return;
+      const status = document.getElementById('pdf2jpgStatus');
+      const results = document.getElementById('pdf2jpgResults');
+      status.textContent = 'Rendering PDF pages in browser...';
+      status.classList.remove('hidden');
+      results.innerHTML = '';
+
+      const buf = await file.arrayBuffer();
+      const pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+      for (let p = 1; p <= pdfDoc.numPages; p++) {
+        const page = await pdfDoc.getPage(p);
+        const viewport = page.getViewport({ scale: 1.6 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const url = canvas.toDataURL('image/jpeg', 0.9);
+        results.innerHTML += `
+          <div class="p-2 rounded-2xl border border-purple-200 dark:border-purple-800 text-center space-y-1.5">
+            <img src="${url}" class="w-full h-32 object-contain rounded-lg bg-white" />
+            <a href="${url}" download="page-${p}.jpg" class="block brand-pill text-white text-[11px] font-bold py-1.5 rounded-lg">Download Page ${p}</a>
+          </div>
+        `;
+      }
+      status.textContent = `✓ Extracted ${pdfDoc.numPages} page(s).`;
+    }
+
+    // --- Image Compressor ---
+    let compImgObj = null;
+    async function loadCompressImage(file) {
+      if (!file) return;
+      const url = await readFileAsDataURL(file);
+      compImgObj = await loadImageElement(url);
+      document.getElementById('compPanel').classList.remove('hidden');
+      updateCompression(document.getElementById('compSlider').value);
+    }
+
+    function updateCompression(q) {
+      if (!compImgObj) return;
+      document.getElementById('compQualVal').textContent = `${q}%`;
+      const canvas = document.createElement('canvas');
+      canvas.width = compImgObj.naturalWidth;
+      canvas.height = compImgObj.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(compImgObj, 0, 0);
+      const outUrl = canvas.toDataURL('image/jpeg', q / 100);
+      const approxKb = Math.round((outUrl.length * 3) / 4 / 1024);
+      document.getElementById('compSizeInfo').textContent = `Estimated Size: ~${approxKb} KB`;
+      document.getElementById('compDownload').href = outUrl;
+    }
+
+    // --- Merge PDF ---
+    let mergePdfList = [];
+    function prepareMergePdfs(files) {
+      mergePdfList = Array.from(files).filter(f => f.type === 'application/pdf');
+      if (mergePdfList.length < 2) {
+        alert('Please select at least 2 PDF files to merge.');
+        return;
+      }
+      document.getElementById('mergeControls').classList.remove('hidden');
+      document.getElementById('mergeSummary').textContent = `${mergePdfList.length} PDF files ready to merge`;
+    }
+
+    async function executeMergePdfs() {
+      const { PDFDocument } = window.PDFLib;
+      const merged = await PDFDocument.create();
+      for (const f of mergePdfList) {
+        const bytes = await f.arrayBuffer();
+        const doc = await PDFDocument.load(bytes);
+        const pages = await merged.copyPages(doc, doc.getPageIndices());
+        pages.forEach(p => merged.addPage(p));
+      }
+      const outBytes = await merged.save();
+      const blob = new Blob([outBytes], { type: 'application/pdf' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'merged-adventures-tools.pdf';
+      a.click();
+      const st = document.getElementById('mergeStatus');
+      st.textContent = '✓ Merged PDF downloaded!';
+      st.classList.remove('hidden');
+    }
+
+    // --- Word / Text to PDF ---
+    async function loadWordFile(file) {
+      if (!file) return;
+      const area = document.getElementById('wordTextArea');
+      if (file.name.toLowerCase().endsWith('.docx') && window.mammoth) {
+        const buf = await file.arrayBuffer();
+        const res = await mammoth.extractRawText({ arrayBuffer: buf });
+        area.value = res.value;
+      } else {
+        area.value = await file.text();
+      }
+    }
+
+    function exportTextToPdf() {
+      const text = document.getElementById('wordTextArea').value.trim();
+      if (!text) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const lines = doc.splitTextToSize(text, 180);
+      let y = 18;
+      lines.forEach(line => {
+        if (y > 280) { doc.addPage(); y = 18; }
+        doc.text(line, 15, y);
+        y += 6.5;
+      });
+      doc.save('document-adventures-tools.pdf');
+    }
+
+    // --- QR Generator ---
+    function generateQrCode() {
+      const box = document.getElementById('qrCanvasBox');
+      const val = document.getElementById('qrText').value || 'https://adventurestools.github.io/AdventuresTools/';
+      box.innerHTML = '';
+      new QRCode(box, { text: val, width: 150, height: 150, colorDark: '#0f172a', colorLight: '#ffffff' });
+    }
+
+    function downloadQrPng() {
+      const canvas = document.querySelector('#qrCanvasBox canvas');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'adventures-tools-qr.png';
+      a.click();
+    }
+
+    // --- BG Remover ---
+    let bgSrcImg = null;
+    async function loadBgImage(file) {
+      if (!file) return;
+      const url = await readFileAsDataURL(file);
+      bgSrcImg = await loadImageElement(url);
+      document.getElementById('bgPanel').classList.remove('hidden');
+      processBgRemoval(35);
+    }
+
+    function processBgRemoval(tol) {
+      if (!bgSrcImg) return;
+      document.getElementById('bgTolVal').textContent = tol;
+      const canvas = document.getElementById('bgCanvas');
+      canvas.width = bgSrcImg.naturalWidth;
+      canvas.height = bgSrcImg.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bgSrcImg, 0, 0);
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+      const r0 = d[0], g0 = d[1], b0 = d[2];
+      const t = Number(tol);
+      for (let i = 0; i < d.length; i += 4) {
+        const dist = Math.hypot(d[i] - r0, d[i + 1] - g0, d[i + 2] - b0);
+        if (dist < t) d[i + 3] = 0;
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function downloadBgPng() {
+      const canvas = document.getElementById('bgCanvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'transparent-bg.png';
+      a.click();
+    }
+
+    // --- Text to Speech ---
+    function speakText() {
+      const txt = document.getElementById('ttsText').value.trim();
+      if (!txt) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.rate = parseFloat(document.getElementById('ttsRate').value || '1');
+      window.speechSynthesis.speak(u);
+    }
+
+    // --- Unit Converter ---
+    const UNITS = {
+      length: { m: 1, km: 1000, cm: 0.01, ft: 0.3048, in: 0.0254, mi: 1609.344 },
+      weight: { kg: 1, g: 0.001, lb: 0.45359237, oz: 0.0283495 },
+      data: { MB: 1, KB: 1 / 1024, GB: 1024, TB: 1024 * 1024 },
+      temp: { C: 'C', F: 'F', K: 'K' }
+    };
+
+    function updateUnitOptions() {
+      const cat = document.getElementById('unitCat').value;
+      const keys = Object.keys(UNITS[cat]);
+      const from = document.getElementById('unitFrom');
+      const to = document.getElementById('unitTo');
+      from.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+      to.innerHTML = keys.map((k, idx) => `<option value="${k}" ${idx === 1 ? 'selected' : ''}>${k}</option>`).join('');
+      computeUnit();
+    }
+
+    function computeUnit() {
+      const cat = document.getElementById('unitCat').value;
+      const from = document.getElementById('unitFrom').value;
+      const to = document.getElementById('unitTo').value;
+      const val = parseFloat(document.getElementById('unitInputVal').value || '0');
+      let res = val;
+      if (cat === 'temp') {
+        let c = from === 'C' ? val : from === 'F' ? (val - 32) * 5 / 9 : val - 273.15;
+        res = to === 'C' ? c : to === 'F' ? c * 9 / 5 + 32 : c + 273.15;
+      } else {
+        res = (val * UNITS[cat][from]) / UNITS[cat][to];
+      }
+      document.getElementById('unitOutputVal').textContent = `${Number(res.toFixed(5))} ${to}`;
+    }
+
+    // --- Theme & Menu Drawer ---
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    const INFO_CONTENT = {
+      about: '<p><strong>Adventures Tools</strong> is a fast, modern suite of everyday browser utilities built to work 100% locally in your web browser without uploads or accounts.</p>',
+      privacy: '<p><strong>Privacy Policy:</strong> Your files never leave your device. All PDF conversions, image edits, and QR generations execute locally via client-side JavaScript. We do not collect, store, or transmit your documents.</p>',
+      disclaimer: '<p><strong>Disclaimer:</strong> All tools are provided free of charge on an "as-is" basis for personal and professional productivity. Always verify important output documents before official submission.</p>',
+      terms: '<p><strong>Terms & Conditions:</strong> Adventures Tools is 100% free to use for personal and commercial tasks. You retain full ownership and copyright of every file you process.</p>',
+      contact: '<p><strong>Contact Us:</strong> Have feedback or a new tool suggestion? Reach out via our official GitHub repository at <code>adventurestools.github.io/AdventuresTools</code>.</p>'
+    };
+
+    function toggleMenu(open) {
+      const ov = document.getElementById('menuOverlay');
+      if (open) {
+        ov.classList.remove('hidden');
+        ov.classList.add('flex');
+        showInfoTab('about');
+      } else {
+        ov.classList.add('hidden');
+        ov.classList.remove('flex');
+      }
+    }
+
+    function showInfoTab(tab) {
+      document.querySelectorAll('.info-tab').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'info-tab px-3 py-1 rounded-full text-xs font-bold brand-pill text-white';
+        } else {
+          btn.className = 'info-tab px-3 py-1 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40';
+        }
+      });
+      document.getElementById('infoTabBody').innerHTML = INFO_CONTENT[tab] || '';
+    }
+
+    // Initialize
+    selectTool('jpg-to-pdf');
   </script>
 </body>
 </html>
