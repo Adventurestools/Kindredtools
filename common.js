@@ -17,6 +17,15 @@ window.AT_GOOGLE_CLIENT_ID = '';
     const style = document.createElement('style');
     style.id = 'atExtraStyles';
     style.textContent = `
+      
+      /* Fix gradient buttons inside legal/help pages so text is crisp white with no underline */
+      .legal-content a.btn-grad,
+      a.btn-grad {
+        color: #ffffff !important;
+        text-decoration: none !important;
+        font-weight: 700 !important;
+      }
+
       /* Google Sign-In Button */
       .btn-google {
         width: 100%;
