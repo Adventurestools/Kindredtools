@@ -137,7 +137,7 @@ window.AT_TOOLS = [{"id": "jpg-to-pdf", "url": "/", "name": "JPG to PDF", "short
     document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderAllToolsGrid();
-    injectLegalFooterLinks();
+    injectMenuAndFooterLinks();
   };
 
   // Drawer & 9-Dot Popover Toggles
@@ -292,21 +292,43 @@ window.AT_TOOLS = [{"id": "jpg-to-pdf", "url": "/", "name": "JPG to PDF", "short
   };
 
 
-  // Auto-inject AdSense Legal Links into Footer on every page
-  function injectLegalFooterLinks() {
+  // Auto-inject Help, Privacy Policy, Terms & Disclaimer into Left Menu Drawer & Footer on every page
+  function injectMenuAndFooterLinks() {
+    // 1. Left Slide-Out Menu Drawer
+    const drawerNav = document.querySelector('.drawer-nav');
+    if (drawerNav && !drawerNav.querySelector('.at-legal-drawer-group')) {
+      const hasHelp = drawerNav.querySelector('a[href="/help"]');
+      if (!hasHelp) {
+        const divider = document.createElement('div');
+        divider.className = 'at-legal-drawer-group';
+        divider.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:4px;';
+        divider.innerHTML = `
+          <a class="drawer-link" href="/help">❓ Help &amp; FAQ</a>
+          <a class="drawer-link" href="/privacy-policy">🔒 Privacy Policy</a>
+          <a class="drawer-link" href="/terms">📜 Terms of Service</a>
+          <a class="drawer-link" href="/disclaimer">⚖️ Disclaimer</a>
+        `;
+        drawerNav.appendChild(divider);
+      }
+    }
+
+    // 2. Footer Links
     const footer = document.querySelector('.site-footer');
-    if (!footer || footer.querySelector('.legal-footer-links')) return;
-    const nav = document.createElement('div');
-    nav.className = 'legal-footer-links';
-    nav.style.cssText = 'margin-top:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:0.82rem;font-weight:700;';
-    nav.innerHTML = `
-      <a href="/privacy-policy" style="color:var(--purple);">Privacy Policy</a>
-      <span style="opacity:0.4;">•</span>
-      <a href="/terms" style="color:var(--purple);">Terms of Service</a>
-      <span style="opacity:0.4;">•</span>
-      <a href="/disclaimer" style="color:var(--purple);">Disclaimer</a>
-    `;
-    footer.appendChild(nav);
+    if (footer && !footer.querySelector('.legal-footer-links')) {
+      const nav = document.createElement('div');
+      nav.className = 'legal-footer-links';
+      nav.style.cssText = 'margin-top:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:0.82rem;font-weight:700;';
+      nav.innerHTML = `
+        <a href="/help" style="color:var(--purple);">Help</a>
+        <span style="opacity:0.4;">•</span>
+        <a href="/privacy-policy" style="color:var(--purple);">Privacy Policy</a>
+        <span style="opacity:0.4;">•</span>
+        <a href="/terms" style="color:var(--purple);">Terms of Service</a>
+        <span style="opacity:0.4;">•</span>
+        <a href="/disclaimer" style="color:var(--purple);">Disclaimer</a>
+      `;
+      footer.appendChild(nav);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -315,7 +337,7 @@ window.AT_TOOLS = [{"id": "jpg-to-pdf", "url": "/", "name": "JPG to PDF", "short
     renderReturnBar();
     renderAppsMenu();
     renderAllToolsGrid();
-    injectLegalFooterLinks();
+    injectMenuAndFooterLinks();
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
