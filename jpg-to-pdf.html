@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JPG to PDF Converter Online Free — Fast & 100% Private | Adventures Tools</title>
+  <meta name="description" content="Convert JPG, PNG, and WEBP photos into a single PDF document instantly in your browser. Reorder, rotate, set A4/Letter page size and margins with zero server uploads." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://adventurestools.pages.dev/jpg-to-pdf" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23ec4899'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='21' r='11'/%3E%3Ccircle cx='22.5' cy='37.5' r='11'/%3E%3Ccircle cx='41.5' cy='37.5' r='11'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Adventures Tools" />
+  <meta property="og:title" content="JPG to PDF Converter Online Free — Fast & 100% Private | Adventures Tools" />
+  <meta property="og:description" content="Convert JPG, PNG, and WEBP photos into a single PDF document instantly in your browser. Reorder, rotate, set A4/Letter page size and margins with zero server uploads." />
+  <meta property="og:url" content="https://adventurestools.pages.dev/jpg-to-pdf" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JPG to PDF Converter Online Free — Fast & 100% Private | Adventures Tools" />
+  <meta name="twitter:description" content="Convert JPG, PNG, and WEBP photos into a single PDF document instantly in your browser. Reorder, rotate, set A4/Letter page size and margins with zero server uploads." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Adventures Tools",
+          "item": "https://adventurestools.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "JPG to PDF",
+          "item": "https://adventurestools.pages.dev/jpg-to-pdf"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "JPG to PDF — Adventures Tools",
+      "url": "https://adventurestools.pages.dev/jpg-to-pdf",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Convert JPG, PNG, and WEBP photos into a single PDF document instantly in your browser. Reorder, rotate, set A4/Letter page size and margins with zero server uploads."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I combine multiple JPG photos into one PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Select as many JPG, PNG, or WEBP images as you need, arrange them in the exact order you want, and export them as one combined PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my photos uploaded to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs 100% locally inside your web browser using JavaScript, so your private documents never leave your phone or computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I rotate sideways photos before converting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each uploaded photo has a 90° rotate button so you can fix orientation before creating the PDF."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/theme.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="/common.js"></script>
+</head>
+<body data-tool-id="jpg-to-pdf">
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="icon-btn" aria-label="Open menu" onclick="openDrawer()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="/" class="brand-link" aria-label="Adventures Tools Home">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="atBrandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="45%" stop-color="#8b5cf6"/>
+      <stop offset="75%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#atBrandGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="21" r="11"/>
+    <circle cx="22.5" cy="37.5" r="11"/>
+    <circle cx="41.5" cy="37.5" r="11"/>
+    <circle cx="32" cy="32" r="5" fill="url(#atBrandGrad)" opacity="0.22"/>
+  </g>
+</svg>
+        <span class="brand-wordmark">
+          <span class="brand-adventures">Adventures</span>
+          <span class="brand-tools">Tools</span>
+        </span>
+      </a>
+
+      <button type="button" class="icon-btn" aria-label="All tools grid" onclick="toggleAppsModal()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/>
+          <circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/>
+          <circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Slide-Out Menu Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Navigation menu">
+    <div class="drawer-head">
+      <span class="brand-wordmark">
+        <span class="brand-adventures" style="font-size:1.15rem;">Adventures</span>
+        <span class="brand-tools" style="font-size:0.86rem;">Tools</span>
+      </span>
+      <button type="button" class="icon-btn" aria-label="Close menu" onclick="closeDrawer()">✕</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar-wrap">
+        <div class="avatar-circle" id="profileAvatarCircle"></div>
+        <button type="button" class="avatar-cam-btn" title="Change profile photo" onclick="document.getElementById('profilePhotoInput').click()">📷</button>
+        <input type="file" id="profilePhotoInput" accept="image/*" hidden onchange="handleProfilePhotoUpload(this)" />
+      </div>
+      <div class="profile-name-row">
+        <input type="text" id="profileNameInput" class="profile-name-input" value="Guest User" aria-label="Your Name" oninput="saveProfileName(this.value)" />
+      </div>
+      <div class="profile-actions">
+        <button type="button" class="profile-mini-btn" onclick="document.getElementById('profilePhotoInput').click()">Change Photo</button>
+        <button type="button" class="profile-mini-btn" id="removePhotoBtn" style="display:none;" onclick="removeProfilePhoto()">Remove</button>
+      </div>
+    </div>
+
+    <nav class="drawer-nav">
+      <a class="drawer-link" href="/">🏠 Home</a>
+      <a class="drawer-link" href="#all-tools" onclick="closeDrawer()">🧰 All 16 Tools</a>
+      <a class="drawer-link" href="#tool-guide" onclick="closeDrawer()">📘 About This Tool</a>
+      <a class="drawer-link" href="#about-site" onclick="closeDrawer()">ℹ️ About Adventures Tools</a>
+      <a class="drawer-link" href="#contact-us" onclick="closeDrawer()">✉️ Contact Us</a>
+    </nav>
+
+    <div class="drawer-auth-box">
+      <button type="button" class="btn-outline" style="flex:1;" onclick="openAuthModal('login')">Log In</button>
+      <button type="button" class="btn-grad" style="flex:1;padding:10px 12px;" onclick="openAuthModal('signup')">Sign Up</button>
+    </div>
+  </aside>
+
+  <!-- Right 9-Dot Apps Menu -->
+  <div class="drawer-backdrop" id="appsBackdrop" onclick="closeAppsModal()"></div>
+  <div class="apps-modal" id="appsModal" role="dialog" aria-label="All Adventures Tools">
+    <div class="apps-modal-head">
+      <strong style="font-size:0.95rem;">All 16 Adventures Tools</strong>
+      <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="closeAppsModal()">✕</button>
+    </div>
+    <div id="appsModalBody"></div>
+  </div>
+
+  <!-- Main Page Container -->
+  <main class="page-wrap">
+    <!-- Tool Hero & Trust Badges -->
+    <section class="tool-hero">
+      <div class="trust-row">
+        <span class="trust-badge">✨ 100% Free Forever</span>
+        <span class="trust-badge">🛡️ Never Store Your Data</span>
+      </div>
+      <h1>JPG to PDF</h1>
+      <p>Convert photos to a clean PDF in seconds</p>
+    </section>
+
+    <!-- Instant-Action Workspace Card -->
+    <section class="workspace-card" aria-label="JPG to PDF workspace">
+      <div class="workspace-dashed" id="workspaceDrop">
+        <div class="tagline-pill">Turn your photos into a crisp, print-ready PDF in one click</div>
+        <div class="sticker-hero" aria-hidden="true">🖼️</div>
+        
+        <button type="button" class="btn-grad" onclick="document.getElementById('jpgInput').click()">Select Photos</button>
+        <input type="file" id="jpgInput" accept="image/*" multiple hidden onchange="addJpgFiles(this.files); this.value='';" />
+        <p class="drop-sub">or drag &amp; drop JPG, PNG, WEBP photos here</p>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="pdfPageSize">Page Size</label>
+            <select id="pdfPageSize" class="field-select">
+              <option value="a4" selected>A4 (Standard)</option>
+              <option value="letter">US Letter</option>
+              <option value="fit">Fit to Image</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pdfOrient">Orientation</label>
+            <select id="pdfOrient" class="field-select">
+              <option value="p" selected>Portrait</option>
+              <option value="l">Landscape</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pdfMargin">Margin (mm)</label>
+            <select id="pdfMargin" class="field-select">
+              <option value="0">No Margin (0mm)</option>
+              <option value="10" selected>Small (10mm)</option>
+              <option value="20">Wide (20mm)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pdfQual">Image Quality <span id="pdfQualVal">85%</span></label>
+            <input type="range" id="pdfQual" min="40" max="100" value="85" oninput="document.getElementById('pdfQualVal').textContent=this.value+'%'" />
+          </div>
+        </div>
+
+        <div class="file-list" id="jpgList"></div>
+
+        <div class="action-row" id="jpgActions" style="display:none;">
+          <button type="button" class="btn-grad" id="convertPdfBtn" onclick="convertJpgsToPdf()">Convert to PDF &amp; Download</button>
+          <button type="button" class="btn-outline" onclick="document.getElementById('jpgInput').click()">+ Add More Photos</button>
+          <button type="button" class="btn-soft" onclick="clearJpgs()">Clear All</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Quick Return Bar (Pinned, Recent & Local Privacy Counter) -->
+    <section class="return-bar" aria-label="Quick navigation bar">
+      <div class="return-row">
+        <div id="pinnedRow" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;"></div>
+        <button type="button" class="pin-toggle-btn" id="pinCurrentBtn">☆ Pin This Tool</button>
+      </div>
+      <div class="return-row" id="recentRow"></div>
+      <div class="privacy-counter-line">
+        <span>🛡️ <strong id="privacyCountVal">0</strong> tasks processed 100% locally on your device</span>
+        <span>⭐ Press <strong>Ctrl+D</strong> or Add to Home Screen for instant access</span>
+      </div>
+    </section>
+
+    <!-- Dedicated Tool Details, Steps, Tips & FAQ -->
+    <section class="section-card" id="tool-guide" aria-labelledby="toolGuideHeading">
+      <h2 class="section-title" id="toolGuideHeading">About JPG to PDF</h2>
+      <p class="section-sub">Combine one or multiple JPG, PNG, or WEBP images into a professionally formatted PDF document directly on your device. Ideal for scanned notes, receipts, ID cards, assignments, and portfolios.</p>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>How to Use</h3>
+          <ol><li>Tap Select Photos or drag and drop your images into the workspace.</li><li>Reorder photos using arrows, rotate any tilted image 90°, and choose page size or margins.</li><li>Click Convert to PDF to generate and download your file instantly.</li></ol>
+        </div>
+        <div class="detail-box">
+          <h3>Pro Tips</h3>
+          <ul><li>Use 'Fit to Image' page size if you want zero white borders around screenshots.</li><li>Lower image quality to 75% when submitting forms with strict file size limits.</li></ul>
+        </div>
+        <div class="detail-box">
+          <h3>100% Client-Side Security</h3>
+          <ul>
+            <li>Zero file uploads to external servers.</li>
+            <li>No sign-up, no watermarks, and no daily limits.</li>
+            <li>Works fast on mobile phones, tablets, and laptops.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px;font-size:1.05rem;font-weight:800;">Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details class="faq-item" open><summary>Can I combine multiple JPG photos into one PDF?</summary><p>Yes. Select as many JPG, PNG, or WEBP images as you need, arrange them in the exact order you want, and export them as one combined PDF.</p></details><details class="faq-item" ><summary>Are my photos uploaded to any server?</summary><p>No. Everything runs 100% locally inside your web browser using JavaScript, so your private documents never leave your phone or computer.</p></details><details class="faq-item" ><summary>Can I rotate sideways photos before converting?</summary><p>Yes. Each uploaded photo has a 90° rotate button so you can fix orientation before creating the PDF.</p></details>
+      </div>
+    </section>
+
+    <!-- All 16 Free Tools Directory -->
+    <section class="section-card" id="all-tools" aria-labelledby="allToolsHeading">
+      <h2 class="section-title" id="allToolsHeading">All 16 Free Tools</h2>
+      <p class="section-sub">Switch to any tool below—each opens on its own fast, dedicated page.</p>
+      <div class="tools-filter-bar">
+        <input type="search" id="toolsSearchInput" class="tools-search" placeholder="Search 16 tools (e.g. compress, pdf, age, timer)..." oninput="renderAllToolsGrid()" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="pill-chip cat-filter-btn active" onclick="setToolsCat('All', this)">All (16)</button>
+          <button type="button" class="pill-chip cat-filter-btn" onclick="setToolsCat('PDF & Docs', this)">PDF &amp; Docs</button>
+          <button type="button" class="pill-chip cat-filter-btn" onclick="setToolsCat('Image & QR', this)">Image &amp; QR</button>
+          <button type="button" class="pill-chip cat-filter-btn" onclick="setToolsCat('Calculators & Time', this)">Calculators &amp; Time</button>
+        </div>
+      </div>
+      <div class="tools-grid" id="allToolsGrid"></div>
+    </section>
+
+    <!-- About Adventures Tools -->
+    <section class="section-card" id="about-site" aria-labelledby="aboutSiteHeading">
+      <h2 class="section-title" id="aboutSiteHeading">Why Adventures Tools?</h2>
+      <p class="section-sub">Adventures Tools is a privacy-first suite of 16 everyday PDF, image, QR, calculator, and time utilities built to run directly inside your browser. Unlike traditional online converters that upload your personal documents to cloud servers, every tool here processes files locally on your device—giving you instant speed, total privacy, and zero paywalls.</p>
+    </section>
+
+    <!-- Contact Us (Redirects to Gmail) -->
+    <section class="section-card" id="contact-us" aria-labelledby="contactHeading">
+      <h2 class="section-title" id="contactHeading">Contact Us</h2>
+      <p class="section-sub">Have a suggestion, feedback, or complaint? Fill out the quick form below and hit Send.</p>
+      <form onsubmit="submitContactForm(event)">
+        <div class="contact-grid">
+          <div class="field-group">
+            <label class="field-label" for="contactName">Your Name</label>
+            <input type="text" id="contactName" class="field-input" placeholder="Enter your name" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="contactType">Type</label>
+            <select id="contactType" class="field-select">
+              <option value="Suggestion">💡 Suggestion</option>
+              <option value="Feedback">⭐ Feedback</option>
+              <option value="Complaint">⚠️ Complaint</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group" style="margin-top:12px;">
+          <label class="field-label" for="contactMsg">Message</label>
+          <textarea id="contactMsg" class="field-textarea" style="min-height:95px;" placeholder="Write your suggestion, feedback, or issue..." required></textarea>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="submit" class="btn-grad">Send Message →</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Local Auth Modal -->
+  <div class="modal-overlay" id="authModal" onclick="if(event.target.id==='authModal') closeAuthModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Sign In</h3>
+        <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="closeAuthModal()">✕</button>
+      </div>
+      <form onsubmit="submitLocalAuth(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field-group">
+          <label class="field-label" for="authNameInput">Display Name</label>
+          <input type="text" id="authNameInput" class="field-input" placeholder="Your name" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="authEmailInput">Email</label>
+          <input type="email" id="authEmailInput" class="field-input" placeholder="you@example.com" required />
+        </div>
+        <button type="submit" class="btn-grad">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    &copy; 2026 <strong>Adventures Tools</strong> • 100% Free, Fast &amp; Client-Side Browser Utilities • Never Store Your Data.
+  </footer>
+
+  <script>
+
+let jpgItems = [];
+const dropEl = document.getElementById('workspaceDrop');
+dropEl.addEventListener('dragover', e => { e.preventDefault(); dropEl.classList.add('dragover'); });
+dropEl.addEventListener('dragleave', () => dropEl.classList.remove('dragover'));
+dropEl.addEventListener('drop', e => { e.preventDefault(); dropEl.classList.remove('dragover'); addJpgFiles(e.dataTransfer.files); });
+
+function addJpgFiles(files) {
+  const arr = Array.from(files).filter(f => f.type.startsWith('image/'));
+  arr.forEach(file => {
+    jpgItems.push({ id: Math.random().toString(36).slice(2), file, url: URL.createObjectURL(file), rot: 0 });
+  });
+  renderJpgList();
+}
+
+function renderJpgList() {
+  const list = document.getElementById('jpgList');
+  const acts = document.getElementById('jpgActions');
+  acts.style.display = jpgItems.length ? 'flex' : 'none';
+  list.innerHTML = jpgItems.map((it, idx) => `
+    <div class="file-card">
+      <img class="file-thumb" src="${it.url}" style="transform:rotate(${it.rot}deg)" alt="Photo ${idx+1}" />
+      <div class="file-info">
+        <div class="file-title">${idx+1}. ${it.file.name.replace(/</g,'&lt;')}</div>
+        <div class="file-meta">${formatBytes(it.file.size)} • Rotation: ${it.rot}°</div>
+      </div>
+      <div class="file-btns">
+        <button type="button" class="mini-act" onclick="rotateJpg(${idx})">↻ 90°</button>
+        <button type="button" class="mini-act" ${idx===0?'disabled':''} onclick="moveJpg(${idx},-1)">↑</button>
+        <button type="button" class="mini-act" ${idx===jpgItems.length-1?'disabled':''} onclick="moveJpg(${idx},1)">↓</button>
+        <button type="button" class="mini-act" onclick="removeJpg(${idx})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function rotateJpg(i) { jpgItems[i].rot = (jpgItems[i].rot + 90) % 360; renderJpgList(); }
+function moveJpg(i, d) { const j = i + d; if (j < 0 || j >= jpgItems.length) return; [jpgItems[i], jpgItems[j]] = [jpgItems[j], jpgItems[i]]; renderJpgList(); }
+function removeJpg(i) { URL.revokeObjectURL(jpgItems[i].url); jpgItems.splice(i, 1); renderJpgList(); }
+function clearJpgs() { jpgItems.forEach(x => URL.revokeObjectURL(x.url)); jpgItems = []; renderJpgList(); }
+
+function renderRotatedDataUrl(url, rot, qual) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const swap = rot === 90 || rot === 270;
+      c.width = swap ? img.naturalHeight : img.naturalWidth;
+      c.height = swap ? img.naturalWidth : img.naturalHeight;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate(rot * Math.PI / 180);
+      ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+      resolve({ dataUrl: c.toDataURL('image/jpeg', qual), w: c.width, h: c.height });
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+async function convertJpgsToPdf() {
+  if (!jpgItems.length) return;
+  if (!window.jspdf) { showToast('PDF engine still loading, please wait a second.'); return; }
+  const btn = document.getElementById('convertPdfBtn');
+  btn.disabled = true; btn.textContent = 'Generating PDF...';
+  try {
+    const { jsPDF } = window.jspdf;
+    const size = document.getElementById('pdfPageSize').value;
+    const orient = document.getElementById('pdfOrient').value;
+    const margin = parseInt(document.getElementById('pdfMargin').value, 10) || 0;
+    const qual = (parseInt(document.getElementById('pdfQual').value, 10) || 85) / 100;
+
+    let doc = null;
+    for (let i = 0; i < jpgItems.length; i++) {
+      const { dataUrl, w, h } = await renderRotatedDataUrl(jpgItems[i].url, jpgItems[i].rot, qual);
+      if (size === 'fit') {
+        const pxToMm = 0.264583;
+        const pw = w * pxToMm + margin * 2;
+        const ph = h * pxToMm + margin * 2;
+        const o = pw > ph ? 'l' : 'p';
+        if (!doc) doc = new jsPDF({ orientation: o, unit: 'mm', format: [pw, ph] });
+        else doc.addPage([pw, ph], o);
+        doc.addImage(dataUrl, 'JPEG', margin, margin, w * pxToMm, h * pxToMm);
+      } else {
+        if (!doc) doc = new jsPDF({ orientation: orient, unit: 'mm', format: size });
+        else doc.addPage(size, orient);
+        const pw = doc.internal.pageSize.getWidth() - margin * 2;
+        const ph = doc.internal.pageSize.getHeight() - margin * 2;
+        const ratio = Math.min(pw / w, ph / h);
+        const rw = w * ratio, rh = h * ratio;
+        const x = margin + (pw - rw) / 2;
+        const y = margin + (ph - rh) / 2;
+        doc.addImage(dataUrl, 'JPEG', x, y, rw, rh);
+      }
+    }
+    doc.save('adventures-tools-photos.pdf');
+    incrementProcessedCount(jpgItems.length);
+    showToast('PDF downloaded successfully!');
+  } catch (err) {
+    showToast('Error creating PDF. Please try again.');
+  }
+  btn.disabled = false; btn.textContent = 'Convert to PDF & Download';
+}
+
+  </script>
+</body>
+</html>
