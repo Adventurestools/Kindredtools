@@ -137,6 +137,7 @@ window.AT_TOOLS = [{"id": "jpg-to-pdf", "url": "/", "name": "JPG to PDF", "short
     document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderAllToolsGrid();
+    injectLegalFooterLinks();
   };
 
   // Drawer & 9-Dot Popover Toggles
@@ -290,12 +291,31 @@ window.AT_TOOLS = [{"id": "jpg-to-pdf", "url": "/", "name": "JPG to PDF", "short
     return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
   };
 
+
+  // Auto-inject AdSense Legal Links into Footer on every page
+  function injectLegalFooterLinks() {
+    const footer = document.querySelector('.site-footer');
+    if (!footer || footer.querySelector('.legal-footer-links')) return;
+    const nav = document.createElement('div');
+    nav.className = 'legal-footer-links';
+    nav.style.cssText = 'margin-top:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:0.82rem;font-weight:700;';
+    nav.innerHTML = `
+      <a href="/privacy-policy" style="color:var(--purple);">Privacy Policy</a>
+      <span style="opacity:0.4;">•</span>
+      <a href="/terms" style="color:var(--purple);">Terms of Service</a>
+      <span style="opacity:0.4;">•</span>
+      <a href="/disclaimer" style="color:var(--purple);">Disclaimer</a>
+    `;
+    footer.appendChild(nav);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     recordRecent(CURRENT_ID);
     loadProfile();
     renderReturnBar();
     renderAppsMenu();
     renderAllToolsGrid();
+    injectLegalFooterLinks();
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
