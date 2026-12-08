@@ -190,6 +190,23 @@ window.AT_GOOGLE_CLIENT_ID = '';
     document.head.appendChild(style);
   }
 
+  // Apply custom /favicon.png across ALL pages automatically
+  function applySiteFavicon() {
+    document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(el => el.remove());
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.type = 'image/png';
+    icon.sizes = '192x192';
+    icon.href = '/favicon.png';
+    document.head.appendChild(icon);
+
+    const apple = document.createElement('link');
+    apple.rel = 'apple-touch-icon';
+    apple.href = '/favicon.png';
+    document.head.appendChild(apple);
+  }
+  applySiteFavicon();
+
   // Apply saved theme immediately
   if (localStorage.getItem('at_theme') === 'dark') {
     document.documentElement.classList.add('at-dark');
