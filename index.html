@@ -224,80 +224,6 @@
       border-color: transparent;
     }
 
-    /* Smart File Detect Bar */
-    .smart-drop-bar {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 2px dashed rgba(139, 92, 246, 0.36);
-      border-radius: 18px;
-      padding: 16px 18px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.18s, background 0.18s;
-    }
-    .smart-drop-bar.dragover {
-      border-color: var(--pink);
-      background: var(--soft-grad);
-    }
-    .smart-drop-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .smart-drop-text {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      flex: 1;
-      min-width: 220px;
-    }
-    .smart-drop-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .smart-drop-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .smart-try-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .smart-results {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      text-align: left;
-    }
-    .smart-results.open {
-      display: block;
-    }
-    .smart-links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .smart-rec-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: var(--brand-grad);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
-    }
-
     /* Strictly Uniform 16-Tool Grid */
     .home-tools-grid {
       display: grid;
@@ -456,7 +382,6 @@
     /* Dark Mode adjustments for Home Page */
     html.at-dark .hero-search-input,
     html.at-dark .quick-chip,
-    html.at-dark .smart-drop-bar,
     html.at-dark .home-tool-card,
     html.at-dark .wf-pill {
       background: #1e293b;
@@ -580,33 +505,6 @@
         <button type="button" class="quick-chip" onclick="quickFilter('timer')">⏱️ Fullscreen Timer</button>
         <button type="button" class="quick-chip" onclick="quickFilter('qr')">📱 Wi-Fi QR</button>
         <button type="button" class="quick-chip" onclick="quickFilter('')">✨ Show All</button>
-      </div>
-    </section>
-
-    <!-- Smart File Detect Bar -->
-    <section class="smart-drop-bar" id="smartDropBar" aria-label="Smart file detector">
-      <div class="smart-drop-top">
-        <div class="smart-drop-text">
-          <span class="sticker-box-sm" aria-hidden="true">🎯</span>
-          <div>
-            <div class="smart-drop-title">Not sure which tool to pick? Drop or pick any file!</div>
-            <div class="smart-drop-sub">We detect your file type locally and suggest the best tools instantly.</div>
-          </div>
-        </div>
-        <div class="smart-try-row">
-          <button type="button" class="btn-grad" style="padding:8px 14px;font-size:0.82rem;" onclick="document.getElementById('smartFileIn').click()">📂 Pick File</button>
-          <input type="file" id="smartFileIn" hidden onchange="detectSmartFile(this.files[0]); this.value='';" />
-          <button type="button" class="pill-chip" onclick="showSmartType('image', 'Sample Photo (.JPG)')">Photo .JPG</button>
-          <button type="button" class="pill-chip" onclick="showSmartType('pdf', 'Sample Document (.PDF)')">Doc .PDF</button>
-          <button type="button" class="pill-chip" onclick="showSmartType('text', 'Sample Notes (.TXT)')">Notes .TXT</button>
-        </div>
-      </div>
-      <div class="smart-results" id="smartResults">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong id="smartDetectedLabel" style="font-size:0.84rem;color:var(--purple);"></strong>
-          <button type="button" class="mini-act" onclick="document.getElementById('smartResults').classList.remove('open')">✕</button>
-        </div>
-        <div class="smart-links-row" id="smartRecLinks"></div>
       </div>
     </section>
 
@@ -770,46 +668,6 @@
       document.querySelectorAll('.home-cat-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       renderHomeTools();
       document.getElementById('all-tools')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    // Smart File Detect
-    const smartBar = document.getElementById('smartDropBar');
-    if (smartBar) {
-      smartBar.addEventListener('dragover', e => { e.preventDefault(); smartBar.classList.add('dragover'); });
-      smartBar.addEventListener('dragleave', () => smartBar.classList.remove('dragover'));
-      smartBar.addEventListener('drop', e => {
-        e.preventDefault();
-        smartBar.classList.remove('dragover');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) detectSmartFile(e.dataTransfer.files[0]);
-      });
-    }
-
-    function detectSmartFile(file) {
-      if (!file) return;
-      const name = file.name || 'File';
-      const type = (file.type || '').toLowerCase();
-      if (type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp)$/i.test(name)) {
-        showSmartType('image', `Detected Image: ${name}`);
-      } else if (type === 'application/pdf' || /\.pdf$/i.test(name)) {
-        showSmartType('pdf', `Detected PDF: ${name}`);
-      } else {
-        showSmartType('text', `Detected Text / Document: ${name}`);
-      }
-    }
-
-    function showSmartType(kind, label) {
-      const map = {
-        image: ['compress', 'jpg-to-pdf', 'image-resizer', 'bg-remover', 'image-converter'],
-        pdf: ['pdf-to-jpg', 'merge-pdf', 'split-pdf', 'rotate-pdf'],
-        text: ['text-to-pdf', 'qr-generator']
-      };
-      const ids = map[kind] || map.image;
-      document.getElementById('smartDetectedLabel').textContent = label + ' — Recommended Tools:';
-      document.getElementById('smartRecLinks').innerHTML = ids.map(id => {
-        const t = HOME_TOOLS.find(x => x.id === id);
-        return t ? `<a class="smart-rec-link" href="${t.url}">${t.icon} ${t.name} →</a>` : '';
-      }).join('');
-      document.getElementById('smartResults').classList.add('open');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
