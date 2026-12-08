@@ -817,7 +817,21 @@ window.AT_GOOGLE_CLIENT_ID = '';
     }
   }
 
+  // Replace old SVG header logo with new /favicon.png across ALL pages
+  function applyHeaderLogo() {
+    document.querySelectorAll('.brand-link .brand-svg').forEach(el => {
+      if (el.tagName.toLowerCase() === 'img') return;
+      const img = document.createElement('img');
+      img.src = '/favicon.png';
+      img.alt = 'Adventures Tools Logo';
+      img.className = 'brand-svg';
+      img.style.objectFit = 'contain';
+      el.replaceWith(img);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    applyHeaderLogo();
     injectExtraStyles();
     recordRecent(CURRENT_ID);
     ensureAuthModal();
